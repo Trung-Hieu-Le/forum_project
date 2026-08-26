@@ -95,3 +95,39 @@ body {
   border: 1px solid #f5c6cb;
   color: #721c24;
 }
+
+/* TipTap / rich text rendered HTML */
+.rich-content ul,
+.rich-content ol {
+  padding-left: 1.5em;
+  margin-bottom: 0.5em;
+}
+
+.rich-content a {
+  color: #1976d2;
+}
+
+.rich-content blockquote {
+  border-left: 4px solid #ddd;
+  padding-left: 1em;
+  margin: 0.5em 0;
+  color: #666;
+}
+
+.rich-content h2 {
+  font-size: 1.35rem;
+  margin: 0.75em 0 0.4em;
+}
+
+.rich-content h3 {
+  font-size: 1.15rem;
+  margin: 0.65em 0 0.35em;
+}
+
+.rich-content p {
+  margin: 0 0 0.75em;
+}
+
+.rich-content p:last-child {
+  margin-bottom: 0;
+}

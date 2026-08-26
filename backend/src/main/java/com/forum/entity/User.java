@@ -43,6 +43,9 @@ public class User {
     @JsonIgnore
     private LocalDateTime resetTokenExpiration;
 
+    @Column(nullable = false)
+    private Long tokenVersion = 0L;
+
     private String avatar;
     private String phone;
     

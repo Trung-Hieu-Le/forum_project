@@ -82,6 +82,7 @@ public class AuthController {
     @PostMapping("/logout")
     @PreAuthorize("isAuthenticated()")
     public ResponseEntity<ApiResponse> logout() {
+        userService.invalidateSessions();
         String message = messageUtil.getMessage("logout.success", null);
         return ResponseEntity.ok(ApiResponse.success(message));
     }

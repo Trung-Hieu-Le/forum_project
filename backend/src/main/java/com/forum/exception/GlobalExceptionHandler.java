@@ -1,7 +1,7 @@
 package com.forum.exception;
 
 import com.forum.dto.response.ApiResponse;
-import com.forum.enums.ToastType;
+import com.forum.enums.NotificationType;
 import com.forum.util.MessageUtil;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -28,7 +28,7 @@ public class GlobalExceptionHandler {
         String message = messageUtil.resolveErrorMessage(e);
         return ResponseEntity
                 .status(HttpStatus.UNAUTHORIZED)
-                .body(new ApiResponse("error", ToastType.ERROR, message));
+                .body(new ApiResponse("error", NotificationType.ERROR, message));
     }
 
     @ExceptionHandler(ValidationException.class)
@@ -36,7 +36,7 @@ public class GlobalExceptionHandler {
         String message = messageUtil.resolveErrorMessage(e);
         return ResponseEntity
                 .status(HttpStatus.BAD_REQUEST)
-                .body(new ApiResponse("error", ToastType.ERROR, message));
+                .body(new ApiResponse("error", NotificationType.ERROR, message));
     }
 
     @ExceptionHandler(UserNotFoundException.class)
@@ -44,7 +44,15 @@ public class GlobalExceptionHandler {
         String message = messageUtil.resolveErrorMessage(e);
         return ResponseEntity
                 .status(HttpStatus.NOT_FOUND)
-                .body(new ApiResponse("error", ToastType.ERROR, message));
+                .body(new ApiResponse("error", NotificationType.ERROR, message));
+    }
+
+    @ExceptionHandler(ResourceNotFoundException.class)
+    public ResponseEntity<ApiResponse> handleResourceNotFoundException(ResourceNotFoundException e) {
+        String message = messageUtil.resolveErrorMessage(e);
+        return ResponseEntity
+                .status(HttpStatus.NOT_FOUND)
+                .body(new ApiResponse("error", NotificationType.ERROR, message));
     }
 
     @ExceptionHandler(DuplicateResourceException.class)
@@ -52,7 +60,7 @@ public class GlobalExceptionHandler {
         String message = messageUtil.resolveErrorMessage(e);
         return ResponseEntity
                 .status(HttpStatus.CONFLICT)
-                .body(new ApiResponse("error", ToastType.ERROR, message));
+                .body(new ApiResponse("error", NotificationType.ERROR, message));
     }
 
     @ExceptionHandler(InvalidTokenException.class)
@@ -61,7 +69,15 @@ public class GlobalExceptionHandler {
         String message = messageUtil.resolveErrorMessage(e);
         return ResponseEntity
                 .status(HttpStatus.UNAUTHORIZED)
-                .body(new ApiResponse("error", ToastType.ERROR, message));
+                .body(new ApiResponse("error", NotificationType.ERROR, message));
+    }
+
+    @ExceptionHandler(ForbiddenException.class)
+    public ResponseEntity<ApiResponse> handleForbiddenException(ForbiddenException e) {
+        String message = messageUtil.resolveErrorMessage(e);
+        return ResponseEntity
+                .status(HttpStatus.FORBIDDEN)
+                .body(new ApiResponse("error", NotificationType.ERROR, message));
     }
 
     @ExceptionHandler(AccessDeniedException.class)
@@ -69,7 +85,7 @@ public class GlobalExceptionHandler {
         String message = messageUtil.getMessage("error.access.denied", null);
         return ResponseEntity
                 .status(HttpStatus.FORBIDDEN)
-                .body(new ApiResponse("error", ToastType.ERROR, message));
+                .body(new ApiResponse("error", NotificationType.ERROR, message));
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
@@ -77,7 +93,7 @@ public class GlobalExceptionHandler {
         String validationMessage = messageUtil.getMessage("validation.failed", null);
         return ResponseEntity
                 .status(HttpStatus.BAD_REQUEST)
-                .body(new ApiResponse("error", ToastType.ERROR, validationMessage));
+                .body(new ApiResponse("error", NotificationType.ERROR, validationMessage));
     }
 
     @ExceptionHandler(Exception.class)
@@ -86,6 +102,6 @@ public class GlobalExceptionHandler {
         String message = messageUtil.getMessage("error.internal", null);
         return ResponseEntity
                 .status(HttpStatus.INTERNAL_SERVER_ERROR)
-                .body(new ApiResponse("error", ToastType.ERROR, message));
+                .body(new ApiResponse("error", NotificationType.ERROR, message));
     }
 }

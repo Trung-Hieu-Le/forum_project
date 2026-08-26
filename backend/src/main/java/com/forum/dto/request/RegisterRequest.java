@@ -22,6 +22,8 @@ public class RegisterRequest {
     @Email(message = "{register.email.invalid}")
     private String email;
 
+    @NotBlank(message = "{register.fullname.notBlank}")
+    @Size(min = 2, max = 100, message = "{register.fullname.size}")
     private String fullname;
 
     // Phone: international format (optional), allow +, digits, hyphens, spaces

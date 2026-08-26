@@ -1,8 +1,10 @@
 package com.forum.security;
 
 import com.forum.entity.User;
-import com.forum.repository.UserRepository;
+import com.forum.enums.UserRole;
+import org.springframework.security.core.Authentication;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
@@ -12,9 +14,9 @@ import java.util.Collections;
 
 @Service
 public class UserDetailsServiceImpl implements UserDetailsService {
-    private final UserRepository userRepository;
+    private final com.forum.repository.UserRepository userRepository;
 
-    public UserDetailsServiceImpl(UserRepository userRepository) {
+    public UserDetailsServiceImpl(com.forum.repository.UserRepository userRepository) {
         this.userRepository = userRepository;
     }
 
@@ -22,6 +24,10 @@ public class UserDetailsServiceImpl implements UserDetailsService {
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
         User user = userRepository.findByUsername(username)
             .orElseThrow(() -> new UsernameNotFoundException("User not found: " + username));
+        return buildUserDetails(user);
+    }
+
+    public CustomUserDetails buildUserDetails(User user) {
         return new CustomUserDetails(
                 user.getUsername(),
                 user.getPassword(),
@@ -29,5 +35,13 @@ public class UserDetailsServiceImpl implements UserDetailsService {
                 user.getId(),
                 user.getRole().name()
         );
+    }
+
+    public static boolean isCurrentUserAdmin(Long userId) {
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        if (authentication == null || !(authentication.getPrincipal() instanceof CustomUserDetails details)) {
+            return false;
+        }
+        return details.getId().equals(userId) && UserRole.ADMIN.name().equals(details.getRole());
     }
 }

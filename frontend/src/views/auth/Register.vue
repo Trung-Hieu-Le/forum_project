@@ -1,13 +1,10 @@
 <template>
-  <div class="auth-page">
-    <div class="auth-container">
-      <h1 class="auth-title">Register</h1>
-      
-      <div v-if="message" :class="['alert', `alert-${messageType}`]">
-        {{ message }}
-      </div>
+  <AuthLayout>
+    <div class="auth-page">
+      <div class="auth-container">
+        <h1 class="auth-title">Register</h1>
 
-      <form @submit.prevent="handleRegister" class="auth-form">
+        <form @submit.prevent="handleRegister" class="auth-form">
         <div class="form-group">
           <label class="form-label">Username *</label>
           <input 
@@ -31,13 +28,14 @@
         </div>
 
         <div class="form-group">
-          <label class="form-label">Full Name</label>
+          <label class="form-label">Full Name *</label>
           <input 
             v-model="formData.fullname" 
             type="text" 
             class="form-control"
             placeholder="Enter full name"
           />
+          <span v-if="errors.fullname" class="error-message">{{ errors.fullname }}</span>
         </div>
 
         <div class="form-group">
@@ -78,24 +76,30 @@
         </button>
       </form>
 
-      <div class="auth-links">
-        <router-link to="/login">Already have an account? Login</router-link>
+        <div class="auth-links">
+          <router-link to="/login">Already have an account? Login</router-link>
+        </div>
       </div>
     </div>
-  </div>
+  </AuthLayout>
 </template>
 
 <script>
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { useAuthStore } from '../../stores/auth'
+import { useNotification } from '../../composables/useNotification'
+import AuthLayout from '../../layout/AuthLayout.vue'
+import { validatePassword } from '../../utils/password'
 
 export default {
   name: 'Register',
+  components: { AuthLayout },
   setup() {
     const router = useRouter()
     const authStore = useAuthStore()
-    
+    const notification = useNotification()
+
     const formData = ref({
       username: '',
       email: '',
@@ -104,93 +108,82 @@ export default {
       password: '',
       confirmPassword: ''
     })
-    
+
     const errors = ref({})
-    const message = ref('')
-    const messageType = ref('success')
     const loading = ref(false)
 
     const handleRegister = async () => {
       errors.value = {}
-      message.value = ''
 
-      // Client-side validation
       if (!formData.value.username) {
         errors.value.username = 'Username is required'
-        messageType.value = 'error'
-        message.value = 'Please enter your username'
+        notification.error('Please enter your username')
         return
       }
 
       if (formData.value.username.length < 3) {
         errors.value.username = 'Username must be at least 3 characters'
-        messageType.value = 'error'
-        message.value = 'Invalid username'
+        notification.error('Invalid username')
         return
       }
 
       if (!formData.value.email) {
         errors.value.email = 'Email is required'
-        messageType.value = 'error'
-        message.value = 'Please enter your email'
+        notification.error('Please enter your email')
         return
       }
 
       const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
       if (!emailRegex.test(formData.value.email)) {
         errors.value.email = 'Invalid email format'
-        messageType.value = 'error'
-        message.value = 'Please enter a valid email'
+        notification.error('Please enter a valid email')
         return
       }
 
-      if (!formData.value.password) {
-        errors.value.password = 'Password is required'
-        messageType.value = 'error'
-        message.value = 'Please enter your password'
+      if (!formData.value.fullname?.trim()) {
+        errors.value.fullname = 'Full name is required'
+        notification.error('Please enter your full name')
         return
       }
 
-      if (formData.value.password.length < 8) {
-        errors.value.password = 'Password must be at least 8 characters'
-        messageType.value = 'error'
-        message.value = 'Invalid password'
-        return
+      if (formData.value.phone?.trim()) {
+        const phoneRegex = /^[+]?[0-9]{7,15}$/
+        if (!phoneRegex.test(formData.value.phone.trim())) {
+          errors.value.phone = 'Invalid phone number format'
+          notification.error('Please enter a valid phone number')
+          return
+        }
       }
 
-      const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)/
-      if (!passwordRegex.test(formData.value.password)) {
-        errors.value.password = 'Password must contain uppercase, lowercase, and digit'
-        messageType.value = 'error'
-        message.value = 'Invalid password complexity'
+      const passwordValidation = validatePassword(formData.value.password)
+      if (!passwordValidation.valid) {
+        errors.value.password = passwordValidation.error
+        notification.error(passwordValidation.error)
         return
       }
 
       if (!formData.value.confirmPassword) {
         errors.value.confirmPassword = 'Confirm password is required'
-        messageType.value = 'error'
-        message.value = 'Please confirm your password'
+        notification.error('Please confirm your password')
         return
       }
 
       if (formData.value.password !== formData.value.confirmPassword) {
         errors.value.confirmPassword = 'Passwords do not match'
-        messageType.value = 'error'
-        message.value = 'Passwords must match'
+        notification.error('Passwords must match')
         return
       }
 
       loading.value = true
       try {
         await authStore.register(formData.value)
-        messageType.value = 'success'
-        message.value = 'Registration successful! Please login.'
+        notification.success('Registration successful! Redirecting to login...')
         setTimeout(() => {
           router.push('/login')
         }, 2000)
       } catch (error) {
-        messageType.value = 'error'
-        message.value = error.response?.data?.message || 'Registration failed'
+        const message = error.response?.data?.message || 'Registration failed'
+        notification.error(message)
         errors.value = error.response?.data?.data || {}
       } finally {
         loading.value = false
@@ -200,8 +193,6 @@ export default {
     return {
       formData,
       errors,
-      message,
-      messageType,
       loading,
       handleRegister
     }
@@ -211,11 +202,11 @@ export default {
 
 <style scoped>
 .auth-page {
-  min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 20px;
+  flex: 1;
 }
 
 .auth-container {

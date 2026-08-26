@@ -1,13 +1,10 @@
 <template>
-  <div class="auth-page">
-    <div class="auth-container">
-      <h1 class="auth-title">Forgot Password</h1>
-      
-      <div v-if="message" :class="['alert', `alert-${messageType}`]">
-        {{ message }}
-      </div>
+  <AuthLayout>
+    <div class="auth-page">
+      <div class="auth-container">
+        <h1 class="auth-title">Forgot Password</h1>
 
-      <form @submit.prevent="handleForgotPassword" class="auth-form">
+        <form @submit.prevent="handleForgotPassword" class="auth-form">
         <div class="form-group">
           <label class="form-label">Email</label>
           <input 
@@ -23,24 +20,27 @@
         </button>
       </form>
 
-      <div class="auth-links">
-        <router-link to="/login">Back to Login</router-link>
+        <div class="auth-links">
+          <router-link to="/login">Back to Login</router-link>
+        </div>
       </div>
     </div>
-  </div>
+  </AuthLayout>
 </template>
 
 <script>
 import { ref } from 'vue'
 import { authService } from '../../services/authService'
+import { useNotification } from '../../composables/useNotification'
+import AuthLayout from '../../layout/AuthLayout.vue'
 
 export default {
   name: 'ForgotPassword',
+  components: { AuthLayout },
   setup() {
     const email = ref('')
-    const message = ref('')
-    const messageType = ref('success')
     const loading = ref(false)
+    const notification = useNotification()
 
     const validateEmail = (emailValue) => {
       if (!emailValue) {
@@ -54,33 +54,22 @@ export default {
     }
 
     const handleForgotPassword = async () => {
-      message.value = ''
-
-      // Client-side validation
       const validation = validateEmail(email.value)
       if (!validation.valid) {
-        messageType.value = 'error'
-        message.value = validation.error
+        notification.error(validation.error)
         return
       }
 
       loading.value = true
       try {
         const response = await authService.forgotPassword(email.value)
-        messageType.value = 'success'
-        message.value = response.data.message || 'Check your email for reset instructions'
+        notification.success(response.data.message || 'If that email exists, reset instructions were sent.')
         email.value = ''
-        // Security: Never display or log reset token in UI
-        // Token is sent via secure email link (production) or can be copied from response data
       } catch (error) {
-        messageType.value = 'error'
-        const statusCode = error.response?.status
-        if (statusCode === 404) {
-          message.value = 'Email address not found'
-        } else if (statusCode === 429) {
-          message.value = 'Too many reset requests. Please try again later.'
+        if (error.response?.status === 429) {
+          notification.error('Too many reset requests. Please try again later.')
         } else {
-          message.value = error.response?.data?.message || 'Failed to send reset instructions'
+          notification.error(error.response?.data?.message || 'If that email exists, reset instructions were sent.')
         }
       } finally {
         loading.value = false
@@ -89,8 +78,6 @@ export default {
 
     return {
       email,
-      message,
-      messageType,
       loading,
       handleForgotPassword
     }
@@ -100,11 +87,11 @@ export default {
 
 <style scoped>
 .auth-page {
-  min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 20px;
+  flex: 1;
 }
 
 .auth-container {

@@ -1,13 +1,10 @@
 <template>
-  <div class="auth-page">
-    <div class="auth-container">
-      <h1 class="auth-title">Login</h1>
-      
-      <div v-if="message" :class="['alert', `alert-${messageType}`]">
-        {{ message }}
-      </div>
+  <AuthLayout>
+    <div class="auth-page">
+      <div class="auth-container">
+        <h1 class="auth-title">Login</h1>
 
-      <form @submit.prevent="handleLogin" class="auth-form">
+        <form @submit.prevent="handleLogin" class="auth-form">
         <div class="form-group">
           <label class="form-label">Username</label>
           <input 
@@ -35,78 +32,74 @@
         </button>
       </form>
 
-      <div class="auth-links">
-        <router-link to="/forgot-password">Forgot Password?</router-link>
-        <router-link to="/register">Don't have an account? Register</router-link>
+        <div class="auth-links">
+          <router-link to="/forgot-password">Forgot Password?</router-link>
+          <router-link to="/register">Don't have an account? Register</router-link>
+        </div>
       </div>
     </div>
-  </div>
+  </AuthLayout>
 </template>
 
 <script>
 import { ref } from 'vue'
-import { useRouter } from 'vue-router'
+import { useRouter, useRoute } from 'vue-router'
 import { useAuthStore } from '../../stores/auth'
+import { useNotification } from '../../composables/useNotification'
+import { safeInternalPath } from '../../utils/navigation'
+import AuthLayout from '../../layout/AuthLayout.vue'
 
 export default {
   name: 'Login',
+  components: { AuthLayout },
   setup() {
     const router = useRouter()
+    const route = useRoute()
     const authStore = useAuthStore()
-    
+    const notification = useNotification()
+
     const credentials = ref({
       username: '',
       password: ''
     })
-    
+
     const errors = ref({})
-    const message = ref('')
-    const messageType = ref('success')
     const loading = ref(false)
 
     const handleLogin = async () => {
       errors.value = {}
-      message.value = ''
 
-      // Client-side validation
       if (!credentials.value.username) {
         errors.value.username = 'Username is required'
-        messageType.value = 'error'
-        message.value = 'Please enter your username'
+        notification.error('Please enter your username')
         return
       }
 
       if (!credentials.value.password) {
         errors.value.password = 'Password is required'
-        messageType.value = 'error'
-        message.value = 'Please enter your password'
-        return
-      }
-
-      if (credentials.value.password.length < 3) {
-        errors.value.password = 'Password must be at least 3 characters'
-        messageType.value = 'error'
-        message.value = 'Invalid password'
+        notification.error('Please enter your password')
         return
       }
 
       loading.value = true
       try {
         await authStore.login(credentials.value)
-        router.push('/home')
+        notification.success('Login successful!')
+        router.push(safeInternalPath(route.query.redirect))
       } catch (error) {
-        messageType.value = 'error'
-        // Map error messages to user-friendly text
         const statusCode = error.response?.status
+        const message = error.response?.data?.message || 'Login failed'
+
         if (statusCode === 401) {
-          message.value = 'Invalid username or password'
+          notification.error('Invalid username or password')
         } else if (statusCode === 429) {
-          message.value = 'Too many login attempts. Please try again later.'
+          notification.error('Too many login attempts. Please try again later.')
         } else if (statusCode === 500) {
-          message.value = 'Server error. Please try again later.'
+          notification.error('Server error. Please try again later.')
         } else {
-          message.value = error.response?.data?.message || 'Login failed'
+          notification.error(message)
         }
+
         errors.value = error.response?.data?.data || {}
       } finally {
         loading.value = false
@@ -116,8 +109,6 @@ export default {
     return {
       credentials,
       errors,
-      message,
-      messageType,
       loading,
       handleLogin
     }
@@ -127,11 +118,11 @@ export default {
 
 <style scoped>
 .auth-page {
-  min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 20px;
+  flex: 1;
 }
 
 .auth-container {

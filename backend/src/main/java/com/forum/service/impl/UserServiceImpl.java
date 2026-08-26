@@ -16,7 +16,13 @@ import com.forum.exception.ValidationException;
 import com.forum.repository.UserRepository;
 import com.forum.security.CustomUserDetails;
 import com.forum.security.JwtUtil;
+import com.forum.service.PasswordResetNotifier;
 import com.forum.service.UserService;
+import com.forum.service.mapper.UserMapper;
+import com.forum.util.TokenHashUtil;
+import com.forum.util.UrlValidator;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -28,23 +34,32 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
+import java.util.Optional;
 import java.util.UUID;
 
 @Service
 public class UserServiceImpl implements UserService {
+    private static final Logger log = LoggerFactory.getLogger(UserServiceImpl.class);
+
     private final AuthenticationManager authenticationManager;
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
     private final JwtUtil jwtUtil;
+    private final UserMapper userMapper;
+    private final PasswordResetNotifier passwordResetNotifier;
 
-    public UserServiceImpl(AuthenticationManager authenticationManager, 
+    public UserServiceImpl(AuthenticationManager authenticationManager,
                           UserRepository userRepository,
-                          PasswordEncoder passwordEncoder, 
-                          JwtUtil jwtUtil) {
+                          PasswordEncoder passwordEncoder,
+                          JwtUtil jwtUtil,
+                          UserMapper userMapper,
+                          PasswordResetNotifier passwordResetNotifier) {
         this.authenticationManager = authenticationManager;
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
         this.jwtUtil = jwtUtil;
+        this.userMapper = userMapper;
+        this.passwordResetNotifier = passwordResetNotifier;
     }
 
     @Override
@@ -53,17 +68,16 @@ public class UserServiceImpl implements UserService {
         try {
             Authentication auth = authenticationManager.authenticate(
                     new UsernamePasswordAuthenticationToken(
-                            loginRequest.getUsername(), 
+                            loginRequest.getUsername(),
                             loginRequest.getPassword()));
-            
+
             CustomUserDetails userDetails = (CustomUserDetails) auth.getPrincipal();
             User user = userRepository.findById(userDetails.getId())
                     .orElseThrow(() -> new UserNotFoundException("auth.userNotFound"));
-            
-            String token = jwtUtil.generateToken(user.getId());
-            
-            UserResponse userResponse = mapToUserResponse(user);
-            return new AuthResponse(token, userResponse);
+
+            String token = jwtUtil.generateToken(user.getId(), user.getTokenVersion());
+
+            return new AuthResponse(token, userMapper.toPrivateResponse(user));
         } catch (BadCredentialsException e) {
             throw new AuthException("auth.invalid");
         } catch (AuthenticationException e) {
@@ -83,7 +97,7 @@ public class UserServiceImpl implements UserService {
         if (userRepository.existsByEmail(registerRequest.getEmail())) {
             throw new DuplicateResourceException("register.email.exists");
         }
-        
+
         User user = new User(
                 registerRequest.getUsername(),
                 registerRequest.getEmail(),
@@ -91,19 +105,27 @@ public class UserServiceImpl implements UserService {
                 UserRole.USER);
         user.setFullname(registerRequest.getFullname());
         user.setPhone(registerRequest.getPhone());
+        user.setTokenVersion(0L);
         userRepository.save(user);
     }
 
     @Override
     @Transactional
-    public String initiatePasswordReset(String email) {
-        User user = userRepository.findByEmail(email)
-                .orElseThrow(() -> new UserNotFoundException("forgotPassword.emailNotFound"));
-        String resetToken = UUID.randomUUID().toString();
-        user.setResetToken(resetToken);
+    public void initiatePasswordReset(String email) {
+        Optional<User> userOpt = userRepository.findByEmail(email);
+        if (userOpt.isEmpty()) {
+            log.debug("Password reset requested for unknown email");
+            return;
+        }
+
+        User user = userOpt.get();
+        String rawToken = UUID.randomUUID().toString();
+        user.setResetToken(TokenHashUtil.sha256(rawToken));
         user.setResetTokenExpiration(LocalDateTime.now().plusHours(1));
         userRepository.save(user);
-        return resetToken;
+
+        passwordResetNotifier.sendResetLink(email, rawToken);
+        log.info("Password reset initiated for user id={}", user.getId());
     }
 
     @Override
@@ -112,7 +134,9 @@ public class UserServiceImpl implements UserService {
         if (!newPassword.equals(confirmPassword)) {
             throw new ValidationException("resetPassword.passwordsNotMatch");
         }
-        User user = userRepository.findByResetToken(token)
+
+        String tokenHash = TokenHashUtil.sha256(token);
+        User user = userRepository.findByResetToken(tokenHash)
                 .orElseThrow(() -> new InvalidTokenException("resetPassword.invalidToken"));
 
         if (user.getResetTokenExpiration() == null || user.getResetTokenExpiration().isBefore(LocalDateTime.now())) {
@@ -122,6 +146,7 @@ public class UserServiceImpl implements UserService {
         user.setPassword(passwordEncoder.encode(newPassword));
         user.setResetToken(null);
         user.setResetTokenExpiration(null);
+        user.setTokenVersion(user.getTokenVersion() + 1);
         userRepository.save(user);
     }
 
@@ -129,16 +154,17 @@ public class UserServiceImpl implements UserService {
     @Transactional
     public void changePassword(ChangePasswordRequest changePasswordRequest) {
         User currentUser = getCurrentUserEntity();
-        
+
         if (!passwordEncoder.matches(changePasswordRequest.getCurrentPassword(), currentUser.getPassword())) {
             throw new AuthException("changePassword.currentPassword.invalid");
         }
-        
+
         if (!changePasswordRequest.getNewPassword().equals(changePasswordRequest.getConfirmPassword())) {
             throw new ValidationException("changePassword.passwordsNotMatch");
         }
-        
+
         currentUser.setPassword(passwordEncoder.encode(changePasswordRequest.getNewPassword()));
+        currentUser.setTokenVersion(currentUser.getTokenVersion() + 1);
         userRepository.save(currentUser);
     }
 
@@ -146,7 +172,7 @@ public class UserServiceImpl implements UserService {
     @Transactional(readOnly = true)
     public UserResponse getCurrentUser() {
         User user = getCurrentUserEntity();
-        return mapToUserResponse(user);
+        return userMapper.toPrivateResponse(user);
     }
 
     @Override
@@ -158,32 +184,35 @@ public class UserServiceImpl implements UserService {
         }
 
         CustomUserDetails userDetails = (CustomUserDetails) authentication.getPrincipal();
-        User user = userRepository.findById(userDetails.getId())
+        return userRepository.findById(userDetails.getId())
                 .orElseThrow(() -> new UserNotFoundException("user.notFound"));
-
-        // Verify user is still active
-        if (user == null) {
-            throw new UserNotFoundException("user.notFound");
-        }
-        return user;
     }
 
     @Override
-    @Transactional(readOnly = true)
-    public String refreshToken(String expiredToken) {
-        if (!jwtUtil.validateToken(expiredToken)) {
-            throw new InvalidTokenException("refreshToken.invalid");
-        }
+    @Transactional
+    public String refreshToken(String token) {
+        Long userId = jwtUtil.extractUserIdForRefresh(token);
+        Long tokenVersion = jwtUtil.extractTokenVersionForRefresh(token);
 
-        Long userId = jwtUtil.extractUserId(expiredToken);
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> new UserNotFoundException("user.notFound"));
 
-        if (user == null) {
-            throw new UserNotFoundException("user.notFound");
+        if (!user.getTokenVersion().equals(tokenVersion)) {
+            throw new InvalidTokenException("refreshToken.invalid");
         }
 
-        return jwtUtil.generateToken(userId);
+        user.setTokenVersion(user.getTokenVersion() + 1);
+        userRepository.save(user);
+
+        return jwtUtil.generateToken(userId, user.getTokenVersion());
+    }
+
+    @Override
+    @Transactional
+    public void invalidateSessions() {
+        User user = getCurrentUserEntity();
+        user.setTokenVersion(user.getTokenVersion() + 1);
+        userRepository.save(user);
     }
 
     @Override
@@ -200,22 +229,11 @@ public class UserServiceImpl implements UserService {
         }
 
         if (request.getAvatar() != null) {
-            user.setAvatar(request.getAvatar());
+            UrlValidator.validateAvatarUrl(request.getAvatar());
+            user.setAvatar(request.getAvatar().trim());
         }
 
         userRepository.save(user);
-        return mapToUserResponse(user);
-    }
-
-    private UserResponse mapToUserResponse(User user) {
-        return new UserResponse(
-                user.getId(),
-                user.getUsername(),
-                user.getEmail(),
-                user.getFullname(),
-                user.getPhone(),
-                user.getAvatar(),
-                user.getRole()
-        );
+        return userMapper.toPrivateResponse(user);
     }
 }

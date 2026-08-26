@@ -41,6 +41,27 @@ const routes = [
     name: 'Admin',
     component: () => import('../views/Admin.vue'),
     meta: { requiresAuth: true, requiresAdmin: true }
+  },
+  {
+    path: '/threads',
+    name: 'ThreadList',
+    component: () => import('../views/thread/ThreadList.vue'),
+    meta: { requiresAuth: true }
+  },
+  {
+    path: '/thread/:id',
+    name: 'ThreadDetail',
+    component: () => import('../views/thread/ThreadDetail.vue'),
+    meta: { requiresAuth: true }
+  },
+  {
+    path: '/error/:statusCode(403|404|500)',
+    name: 'ErrorPage',
+    component: () => import('../views/error/ErrorPage.vue')
+  },
+  {
+    path: '/:pathMatch(.*)*',
+    redirect: '/error/404'
   }
 ]
 
@@ -49,25 +70,26 @@ const router = createRouter({
   routes
 })
 
-// Navigation guards
-router.beforeEach((to, from, next) => {
+router.beforeEach(async (to, from, next) => {
   const authStore = useAuthStore()
+
+  if (!authStore.hydrated) {
+    await authStore.hydrate()
+  }
+
   const isAuthenticated = authStore.isAuthenticated
   const isAdmin = authStore.isAdmin
 
-  // Guest routes (login, register) - redirect to home if authenticated
   if (to.meta.guest && isAuthenticated) {
     return next('/home')
   }
 
-  // Protected routes - require auth
   if (to.meta.requiresAuth && !isAuthenticated) {
-    return next('/login')
+    return next({ path: '/login', query: { redirect: to.fullPath } })
   }
 
-  // Admin routes - require admin role
   if (to.meta.requiresAdmin && !isAdmin) {
-    return next('/home')
+    return next('/error/403')
   }
 
   next()

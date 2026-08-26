@@ -1,6 +1,6 @@
 package com.forum.enums;
 
-public enum ToastType {
+public enum NotificationType {
     INFO,
     SUCCESS,
     WARNING,
