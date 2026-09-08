@@ -23,6 +23,16 @@ Complete reference for authentication endpoints:
 
 ---
 
+## Notifications API
+
+**File:** [notifications.md](./notifications.md)
+
+Inbox notifications (persist + WebSocket STOMP):
+- List, unread count, mark read
+- STOMP `/user/queue/notifications`
+
+---
+
 ## How to Use
 
 1. **Frontend integration** — Reference endpoint URLs and contracts
@@ -31,4 +41,4 @@ Complete reference for authentication endpoints:
 
 ---
 
-**Last Updated:** 2026-06-19
+**Last Updated:** 2026-08-27

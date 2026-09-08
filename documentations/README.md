@@ -16,6 +16,16 @@ Reference guide for forum_project development.
 ## 📐 Architecture & Design
 
 - **[architecture.md](./architecture.md)** — System design, components, data flow, security layers
+- **[roadmap.md](./roadmap.md)** — Implementation phases and current status
+
+---
+
+## 🧪 Testcases
+
+Manual self-test checklists:
+
+- **[testcases/phase-3-thread-comment.md](./testcases/phase-3-thread-comment.md)** — Auth, thread/comment CRUD, visibility
+- **[testcases/phase-4-notifications.md](./testcases/phase-4-notifications.md)** — Inbox + WebSocket
 
 ---
 
@@ -48,6 +58,7 @@ Code review guidelines by technology stack:
 ## 🔧 API Reference
 
 - **[api/auth.md](./api/auth.md)** — Authentication API endpoints, request/response examples, error codes
+- **[api/notifications.md](./api/notifications.md)** — Inbox notifications REST + WebSocket contract
 
 ---
 
@@ -80,4 +91,4 @@ Development utilities and automation:
 
 ---
 
-**Last Updated:** 2026-06-19
+**Last Updated:** 2026-08-27

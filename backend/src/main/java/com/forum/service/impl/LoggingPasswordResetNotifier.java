@@ -4,13 +4,18 @@ import com.forum.service.PasswordResetNotifier;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Service;
 
+/**
+ * Dev/docker fallback when mail is not configured.
+ * {@code @ConditionalOnMissingBean} on a scanned {@code @Service} is unreliable —
+ * use {@code matchIfMissing} so this only loads when {@code spring.mail.host} is absent.
+ */
 @Service
 @Profile("!production")
-@ConditionalOnMissingBean(PasswordResetNotifier.class)
+@ConditionalOnProperty(name = "spring.mail.host", matchIfMissing = true, havingValue = "__disabled__")
 public class LoggingPasswordResetNotifier implements PasswordResetNotifier {
     private static final Logger log = LoggerFactory.getLogger(LoggingPasswordResetNotifier.class);
 

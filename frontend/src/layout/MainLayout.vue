@@ -24,6 +24,7 @@
             </div>
           </div>
           <nav class="header-nav">
+            <NotificationBell />
             <span class="user-info">{{ authStore.user?.username }}</span>
             <button @click="handleLogout" class="logout-btn">Logout</button>
           </nav>
@@ -37,18 +38,23 @@
 </template>
 
 <script>
-import { ref, computed, onMounted, onUnmounted } from 'vue'
+import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { useAuthStore } from '../stores/auth'
+import { useInboxStore } from '../stores/inbox'
 import { useNotification } from '../composables/useNotification'
+import { connectInboxSocket, disconnectInboxSocket } from '../services/wsClient'
+import NotificationBell from '../components/Notification/NotificationBell.vue'
 
 export default {
   name: 'MainLayout',
+  components: { NotificationBell },
   setup() {
     const router = useRouter()
     const { locale } = useI18n()
     const authStore = useAuthStore()
+    const inboxStore = useInboxStore()
     const notification = useNotification()
 
     const showSettings = ref(false)
@@ -71,9 +77,47 @@ export default {
     }
 
     const handleLogout = async () => {
+      connectedToken = null
+      disconnectInboxSocket()
+      inboxStore.reset()
       await authStore.logout()
       notification.success('Logged out successfully')
       router.push('/login')
+    }
+
+    const refreshUnreadCount = async () => {
+      try {
+        await inboxStore.fetchUnreadCount()
+      } catch (error) {
+        console.error('Failed to load unread count', error)
+      }
+    }
+
+    const connectInbox = (token) => {
+      if (!token) {
+        disconnectInboxSocket()
+        inboxStore.reset()
+        return
+      }
+      connectInboxSocket(token, {
+        onMessage: (payload) => {
+          inboxStore.prependFromSocket(payload)
+        },
+        onConnected: () => {
+          refreshUnreadCount()
+        }
+      })
+    }
+
+    let connectedToken = null
+
+    const syncInboxConnection = () => {
+      const token = authStore.token
+      if (token === connectedToken) {
+        return
+      }
+      connectedToken = token
+      connectInbox(token)
     }
 
     const handleClickOutside = (event) => {
@@ -85,11 +129,21 @@ export default {
 
     onMounted(() => {
       document.addEventListener('click', handleClickOutside)
+      syncInboxConnection()
     })
 
     onUnmounted(() => {
       document.removeEventListener('click', handleClickOutside)
+      connectedToken = null
+      disconnectInboxSocket()
     })
+
+    watch(
+      () => authStore.token,
+      () => {
+        syncInboxConnection()
+      }
+    )
 
     return {
       showSettings,

@@ -45,6 +45,7 @@ public class SecurityConfig {
                     "/api/auth/refresh-token"
                 ).permitAll()
                 .requestMatchers("/actuator/health").permitAll()
+                .requestMatchers("/ws/**").permitAll()
 
                 .requestMatchers("/api/admin/**").hasRole("ADMIN")
 

@@ -14,6 +14,7 @@ import com.forum.repository.TopicRepository;
 import com.forum.repository.UserRepository;
 import com.forum.security.ThreadAuthorizationHelper;
 import com.forum.service.CommentService;
+import com.forum.service.NotificationService;
 import com.forum.service.mapper.CommentMapper;
 import com.forum.util.HtmlSanitizer;
 import lombok.RequiredArgsConstructor;
@@ -38,6 +39,7 @@ public class CommentServiceImpl implements CommentService {
     private final UserRepository userRepository;
     private final CommentMapper commentMapper;
     private final ThreadAuthorizationHelper threadAuthorizationHelper;
+    private final NotificationService notificationService;
 
     @Override
     @Transactional(readOnly = true)
@@ -118,6 +120,8 @@ public class CommentServiceImpl implements CommentService {
 
         threadRepository.incrementCommentCount(threadId);
         topicRepository.incrementCommentCount(thread.getTopic().getId());
+
+        notificationService.notifyForNewComment(saved);
 
         log.info("Comment created successfully: id={}", saved.getId());
         return commentMapper.toResponse(saved);

@@ -159,14 +159,15 @@ Chạy manual:
 
 ---
 
-## Next Steps (ngoài scope MVP)
+## Roadmap
 
-- [ ] Thread/Comment CRUD
-- [ ] WebSocket notifications
+Xem **[documentations/roadmap.md](documentations/roadmap.md)**.
+
+- Phase 3 Thread/Comment: **in progress** (self-test [documentations/testcases/phase-3-thread-comment.md](documentations/testcases/phase-3-thread-comment.md))
+- Phase 4 Notifications + WebSocket: **in progress**
 - [ ] Kafka events
 - [ ] Elasticsearch search
 - [ ] Redis cache
-- [ ] Docker full stack (backend + frontend + nginx)
 
 ---
 
