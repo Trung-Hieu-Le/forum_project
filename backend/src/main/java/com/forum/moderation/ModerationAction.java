@@ -1,0 +1,23 @@
+package com.forum.moderation;
+
+public enum ModerationAction {
+    HIDE_THREAD,
+    SHOW_THREAD,
+    DELETE_THREAD,
+    LOCK_THREAD,
+    UNLOCK_THREAD,
+    ARCHIVE_THREAD,
+    HIDE_COMMENT,
+    SHOW_COMMENT,
+    DELETE_COMMENT,
+    CREATE_TOPIC,
+    UPDATE_TOPIC,
+    DELETE_TOPIC,
+    CHANGE_USER_ROLE,
+    DISABLE_USER,
+    ENABLE_USER,
+    UPDATE_USER,
+    DELETE_USER,
+    PIN_THREAD,
+    UNPIN_THREAD
+}
