@@ -1,0 +1,474 @@
+{
+  "common": {
+    "save": "Lưu",
+    "saving": "Đang lưu...",
+    "cancel": "Hủy",
+    "loading": "Đang tải...",
+    "settings": "Cài đặt",
+    "language": "Ngôn ngữ"
+  },
+  "nav": {
+    "login": "Đăng nhập",
+    "register": "Đăng ký",
+    "logout": "Đăng xuất",
+    "home": "Trang chủ",
+    "search": "Tìm kiếm",
+    "threads": "Bài viết",
+    "profile": "Hồ sơ",
+    "password": "Mật khẩu",
+    "preferences": "Tùy chọn"
+  },
+  "auth": {
+    "loginTitle": "Đăng nhập",
+    "registerTitle": "Đăng ký",
+    "username": "Tên đăng nhập",
+    "email": "Email",
+    "password": "Mật khẩu",
+    "confirmPassword": "Xác nhận mật khẩu",
+    "fullname": "Họ tên",
+    "phone": "Số điện thoại",
+    "forgotPassword": "Quên mật khẩu?",
+    "noAccount": "Chưa có tài khoản? Đăng ký",
+    "hasAccount": "Đã có tài khoản? Đăng nhập",
+    "loggingIn": "Đang đăng nhập...",
+    "registering": "Đang đăng ký...",
+    "currentPassword": "Mật khẩu hiện tại",
+    "newPassword": "Mật khẩu mới",
+    "changePassword": "Đổi mật khẩu",
+    "changingPassword": "Đang đổi...",
+    "logoutSuccess": "Đăng xuất thành công"
+  },
+  "settings": {
+    "title": "Cài đặt",
+    "profileTitle": "Hồ sơ",
+    "passwordTitle": "Đổi mật khẩu",
+    "preferencesTitle": "Tùy chọn",
+    "avatar": "Ảnh đại diện",
+    "uploadAvatar": "Tải ảnh lên",
+    "uploading": "Đang tải lên...",
+    "avatarHint": "JPEG, PNG hoặc WebP. Tối đa 2 MB.",
+    "languageLabel": "Ngôn ngữ ưu tiên",
+    "profileSaved": "Cập nhật hồ sơ thành công",
+    "passwordChanged": "Đổi mật khẩu thành công",
+    "preferencesSaved": "Lưu tùy chọn thành công",
+    "avatarUploaded": "Tải ảnh đại diện thành công",
+    "languageFailed": "Không thể lưu ngôn ngữ đã chọn"
+  },
+  "admin": {
+    "nav": "Quản trị",
+    "title": "Bảng quản trị",
+    "dashboard": "Tổng quan",
+    "dashboardTitle": "Thống kê",
+    "moderation": "Kiểm duyệt",
+    "moderationTitle": "Hàng đợi kiểm duyệt",
+    "topics": "Chủ đề",
+    "topicsTitle": "Quản lý chủ đề",
+    "users": "Người dùng",
+    "usersTitle": "Quản lý người dùng",
+    "stats": {
+      "users": "Tổng người dùng",
+      "threads": "Tổng bài viết",
+      "activeThreads": "Bài đang hoạt động",
+      "comments": "Tổng bình luận",
+      "hiddenComments": "Bình luận bị ẩn",
+      "topics": "Tổng chủ đề"
+    },
+    "searchUsers": "Tìm người dùng...",
+    "allRoles": "Tất cả role",
+    "search": "Tìm",
+    "enabled": "Kích hoạt",
+    "actions": "Thao tác",
+    "yes": "Có",
+    "no": "Không",
+    "disable": "Vô hiệu",
+    "enable": "Kích hoạt",
+    "prev": "Trước",
+    "next": "Sau",
+    "hiddenThreads": "Bài viết",
+    "hiddenComments": "Bình luận ẩn",
+    "logs": "Nhật ký",
+    "allStatuses": "Mọi trạng thái",
+    "allVisibility": "Mọi hiển thị",
+    "toggleVisibility": "Đổi hiển thị",
+    "delete": "Xóa",
+    "show": "Hiện",
+    "create": "Tạo",
+    "update": "Cập nhật",
+    "edit": "Sửa",
+    "topicName": "Tên chủ đề",
+    "topicDescription": "Mô tả",
+    "topicIcon": "Icon",
+    "confirmRoleChange": "Đổi role người dùng này?",
+    "confirmEnable": "Kích hoạt người dùng này?",
+    "confirmDisable": "Vô hiệu người dùng này?",
+    "confirmDeleteThread": "Xóa bài viết này?",
+    "confirmDeleteComment": "Xóa bình luận này?",
+    "confirmDeleteTopic": "Xóa chủ đề này?",
+    "roleUpdated": "Đã cập nhật role",
+    "statusUpdated": "Đã cập nhật trạng thái",
+    "editUser": "Sửa người dùng",
+    "confirmDeleteUser": "Xóa người dùng này? Tài khoản sẽ bị ẩn danh và đăng xuất khỏi mọi thiết bị; bài viết và bình luận vẫn được giữ lại. Không thể hoàn tác.",
+    "userUpdated": "Đã cập nhật người dùng",
+    "userDeleted": "Đã xóa người dùng",
+    "emailInvalid": "Email không hợp lệ",
+    "phoneInvalid": "Số điện thoại không hợp lệ",
+    "visibilityUpdated": "Đã cập nhật hiển thị",
+    "threadDeleted": "Đã xóa bài viết",
+    "commentDeleted": "Đã xóa bình luận",
+    "topicCreated": "Đã tạo chủ đề",
+    "topicUpdated": "Đã cập nhật chủ đề",
+    "topicDeleted": "Đã xóa chủ đề",
+    "actionFailed": "Thao tác thất bại",
+    "enableRequested": "Đang xin gỡ"
+  },
+  "authPages": {
+    "common": {
+      "backToLogin": "Quay lại đăng nhập",
+      "sending": "Đang gửi...",
+      "resendVerification": "Gửi lại email xác minh",
+      "enterUsername": "Nhập tên đăng nhập",
+      "enterPassword": "Nhập mật khẩu",
+      "enterYourEmail": "Nhập email của bạn",
+      "usernameRequired": "Vui lòng nhập tên đăng nhập",
+      "pleaseEnterUsername": "Vui lòng nhập tên đăng nhập của bạn",
+      "pleaseEnterEmail": "Vui lòng nhập email của bạn",
+      "pleaseConfirmPassword": "Vui lòng xác nhận mật khẩu của bạn",
+      "passwordsDoNotMatch": "Mật khẩu không khớp",
+      "tooManyRequests": "Quá nhiều yêu cầu. Vui lòng thử lại sau."
+    },
+    "login": {
+      "passwordRequired": "Vui lòng nhập mật khẩu",
+      "pleaseEnterPassword": "Vui lòng nhập mật khẩu của bạn",
+      "success": "Đăng nhập thành công!",
+      "failed": "Đăng nhập thất bại",
+      "invalidCredentials": "Tên đăng nhập hoặc mật khẩu không đúng",
+      "tooManyAttempts": "Bạn đã thử đăng nhập quá nhiều lần. Vui lòng thử lại sau.",
+      "serverError": "Lỗi máy chủ. Vui lòng thử lại sau.",
+      "googleEmailNotVerified": "Đã có tài khoản với email này nhưng chưa được xác minh. Hãy xác minh email hoặc đặt lại mật khẩu trước.",
+      "googleAccountDeleted": "Tài khoản này đã bị xóa nên không thể đăng nhập.",
+      "googleFailed": "Đăng nhập bằng Google thất bại"
+    },
+    "register": {
+      "enterEmail": "Nhập email",
+      "enterFullName": "Nhập họ và tên",
+      "enterPhone": "Nhập số điện thoại",
+      "confirmPasswordPlaceholder": "Nhập lại mật khẩu",
+      "usernameTooShort": "Tên đăng nhập phải từ {min} đến {max} ký tự",
+      "invalidUsername": "Tên đăng nhập không hợp lệ",
+      "emailRequired": "Vui lòng nhập email",
+      "invalidEmailFormat": "Định dạng email không hợp lệ",
+      "pleaseEnterValidEmail": "Vui lòng nhập email hợp lệ",
+      "fullNameRequired": "Vui lòng nhập họ và tên",
+      "pleaseEnterFullName": "Vui lòng nhập họ và tên của bạn",
+      "invalidPhoneFormat": "Định dạng số điện thoại không hợp lệ",
+      "pleaseEnterValidPhone": "Vui lòng nhập số điện thoại hợp lệ",
+      "confirmPasswordRequired": "Vui lòng nhập xác nhận mật khẩu",
+      "passwordsMustMatch": "Mật khẩu phải trùng khớp",
+      "success": "Đăng ký thành công! Đang chuyển đến trang đăng nhập...",
+      "failed": "Đăng ký thất bại"
+    },
+    "forgot": {
+      "heading": "Quên mật khẩu",
+      "submit": "Gửi liên kết đặt lại",
+      "emailRequired": "Vui lòng nhập email",
+      "invalidEmail": "Vui lòng nhập địa chỉ email hợp lệ",
+      "genericSent": "Nếu email đó tồn tại, hướng dẫn đặt lại mật khẩu đã được gửi.",
+      "tooManyRequests": "Quá nhiều yêu cầu đặt lại. Vui lòng thử lại sau."
+    },
+    "reset": {
+      "heading": "Đặt lại mật khẩu",
+      "tokenLabel": "Mã đặt lại",
+      "tokenPlaceholder": "Nhập mã đặt lại",
+      "newPasswordPlaceholder": "Nhập mật khẩu mới",
+      "confirmPlaceholder": "Nhập lại mật khẩu mới",
+      "resetting": "Đang đặt lại...",
+      "submit": "Đặt lại mật khẩu",
+      "tokenRequired": "Vui lòng nhập mã",
+      "invalidTokenFormat": "Định dạng mã không hợp lệ",
+      "tokenTooLong": "Mã quá dài",
+      "pleaseProvideToken": "Vui lòng cung cấp mã đặt lại",
+      "success": "Đặt lại mật khẩu thành công",
+      "failed": "Không thể đặt lại mật khẩu"
+    },
+    "resend": {
+      "heading": "Gửi lại email xác minh",
+      "submit": "Gửi email xác minh",
+      "failed": "Yêu cầu thất bại"
+    },
+    "verify": {
+      "heading": "Xác minh email",
+      "verifying": "Đang xác minh email của bạn...",
+      "missingToken": "Liên kết xác minh thiếu mã.",
+      "success": "Xác minh email thành công",
+      "failed": "Xác minh thất bại",
+      "goToLogin": "Đến trang đăng nhập"
+    },
+    "callback": {
+      "signingIn": "Đang đăng nhập cho bạn...",
+      "failed": "Đăng nhập thất bại."
+    },
+    "google": {
+      "or": "hoặc",
+      "continue": "Tiếp tục với Google"
+    },
+    "profile": {
+      "updateFailed": "Cập nhật hồ sơ thất bại"
+    }
+  },
+  "commentsUi": {
+    "errors": {
+      "create": "Không thể tạo bình luận",
+      "delete": "Không thể xóa bình luận",
+      "fetch": "Không thể tải bình luận",
+      "load": "Không thể tải bình luận",
+      "post": "Không thể đăng bình luận",
+      "reply": "Không thể trả lời",
+      "toggleVisibility": "Không thể thay đổi trạng thái hiển thị của bình luận",
+      "update": "Không thể cập nhật bình luận"
+    },
+    "item": {
+      "confirmDelete": "Bạn có chắc chắn muốn xóa bình luận này không?",
+      "edited": "(đã chỉnh sửa)",
+      "hidden": "Đã ẩn",
+      "hide": "Ẩn",
+      "reply": "Trả lời",
+      "replyPlaceholder": "Viết câu trả lời...",
+      "replying": "Đang trả lời...",
+      "updating": "Đang cập nhật..."
+    },
+    "list": {
+      "addComment": "Thêm bình luận",
+      "empty": "Chưa có bình luận nào. Hãy là người đầu tiên bình luận!",
+      "loading": "Đang tải bình luận...",
+      "loadingMore": "Đang tải thêm bình luận...",
+      "noMore": "Không còn bình luận nào",
+      "placeholder": "Chia sẻ suy nghĩ của bạn...",
+      "postComment": "Đăng bình luận",
+      "posting": "Đang đăng...",
+      "retry": "Thử lại",
+      "title": "Bình luận ({count})",
+      "yourComment": "Bình luận của bạn *"
+    }
+  },
+  "threadsUi": {
+    "card": {
+      "by": "Bởi:",
+      "comments": "Bình luận:",
+      "confirmDelete": "Bạn có chắc chắn muốn xóa bài viết này không?",
+      "created": "Ngày tạo:",
+      "hidden": "Đã ẩn",
+      "hide": "Ẩn",
+      "readMore": "Đọc thêm",
+      "show": "Hiện"
+    },
+    "detail": {
+      "author": "Tác giả:",
+      "backToHome": "Quay lại Trang chủ",
+      "created": "Ngày tạo:",
+      "forbidden": "Bạn không có quyền xem bài viết này.",
+      "hidden": "Đã ẩn",
+      "hidePost": "Ẩn bài viết",
+      "loadFailedRetry": "Không thể tải bài viết. Vui lòng thử lại.",
+      "loading": "Đang tải bài viết...",
+      "notFound": "Không tìm thấy bài viết.",
+      "retry": "Thử lại",
+      "showPost": "Hiện bài viết",
+      "updated": "Cập nhật:"
+    },
+    "editor": {
+      "bold": "In đậm",
+      "bulletList": "Danh sách dấu đầu dòng",
+      "bulletListButton": "• Danh sách",
+      "heading": "Tiêu đề",
+      "italic": "In nghiêng",
+      "link": "Liên kết",
+      "linkButton": "Liên kết",
+      "numberedList": "Danh sách đánh số",
+      "numberedListButton": "1. Danh sách",
+      "quote": "Trích dẫn",
+      "redo": "Làm lại",
+      "undo": "Hoàn tác",
+      "unsafeLink": "Chỉ cho phép liên kết http:// và https://."
+    },
+    "errors": {
+      "createThread": "Không thể tạo chủ đề",
+      "deleteThread": "Không thể xóa chủ đề",
+      "fetchThreadDetail": "Không thể tải chi tiết chủ đề",
+      "fetchThreads": "Không thể tải danh sách chủ đề",
+      "loadPost": "Không thể tải bài viết",
+      "searchThreads": "Không thể tìm kiếm chủ đề",
+      "submitThread": "Không thể gửi chủ đề",
+      "toggleVisibility": "Không thể thay đổi trạng thái hiển thị",
+      "updateThread": "Không thể cập nhật chủ đề"
+    },
+    "feed": {
+      "clear": "Xóa",
+      "createPost": "Tạo bài viết",
+      "defaultTitle": "Bài viết diễn đàn",
+      "empty": "Không tìm thấy bài viết nào. Hãy là người đầu tiên tạo bài viết!",
+      "loadingMore": "Đang tải thêm...",
+      "loadingPosts": "Đang tải bài viết...",
+      "noMore": "Không còn bài viết nào",
+      "searchPlaceholder": "Tìm kiếm bài viết...",
+      "sortBy": "Sắp xếp theo:",
+      "sortNewest": "Mới nhất",
+      "sortTitle": "Tiêu đề (A-Z)",
+      "sortUpdated": "Cập nhật gần đây"
+    },
+    "list": {
+      "title": "Chủ đề diễn đàn"
+    },
+    "modal": {
+      "contentLabel": "Nội dung *",
+      "contentPlaceholder": "Viết nội dung bài viết của bạn...",
+      "createThread": "Tạo chủ đề",
+      "createTitle": "Tạo chủ đề mới",
+      "creating": "Đang tạo...",
+      "editTitle": "Chỉnh sửa chủ đề",
+      "private": "Riêng tư",
+      "public": "Công khai",
+      "requiredFields": "Vui lòng điền đầy đủ các trường bắt buộc",
+      "selectTopic": "Chọn chủ đề",
+      "titleLabel": "Tiêu đề *",
+      "titlePlaceholder": "Tiêu đề chủ đề",
+      "topicLabel": "Chủ đề *",
+      "updateThread": "Cập nhật chủ đề",
+      "updating": "Đang cập nhật...",
+      "visibility": "Chế độ hiển thị"
+    }
+  },
+  "miscUi": {
+    "error": {
+      "goHome": "Về trang chủ",
+      "goThreads": "Đến danh sách chủ đề",
+      "e403": {
+        "title": "Truy cập bị từ chối",
+        "message": "Bạn không có quyền truy cập trang này."
+      },
+      "e404": {
+        "title": "Không tìm thấy trang",
+        "message": "Trang bạn đang tìm không tồn tại hoặc đã được di chuyển."
+      },
+      "e500": {
+        "title": "Lỗi máy chủ nội bộ",
+        "message": "Đã xảy ra sự cố trên máy chủ. Vui lòng thử lại sau."
+      }
+    },
+    "search": {
+      "title": "Kết quả tìm kiếm",
+      "placeholder": "Tìm kiếm chủ đề và bình luận...",
+      "all": "Tất cả",
+      "comments": "Bình luận",
+      "noResults": "Không tìm thấy kết quả nào cho \"{query}\"",
+      "enterQuery": "Nhập từ khóa để bắt đầu tìm kiếm",
+      "loadMore": "Tải thêm",
+      "failed": "Tìm kiếm thất bại",
+      "loadMoreFailed": "Không thể tải thêm kết quả"
+    },
+    "notifications": {
+      "title": "Thông báo",
+      "markAllRead": "Đánh dấu tất cả là đã đọc",
+      "empty": "Không có thông báo",
+      "loadFailed": "Không thể tải thông báo",
+      "markAllFailed": "Không thể đánh dấu tất cả là đã đọc",
+      "updateFailed": "Không thể cập nhật thông báo",
+      "closeType": "Đóng thông báo {type}",
+      "types": {
+        "SUCCESS": "thành công",
+        "ERROR": "lỗi",
+        "WARNING": "cảnh báo",
+        "INFO": "thông tin",
+        "UNKNOWN": "không xác định"
+      }
+    },
+    "admin": {
+      "lock": "Khóa",
+      "status": {
+        "ACTIVE": "Đang hoạt động",
+        "LOCKED": "Đã khóa",
+        "ARCHIVED": "Đã lưu trữ",
+        "DELETED": "Đã xóa"
+      },
+      "visibility": {
+        "PUBLIC": "Công khai",
+        "PRIVATE": "Riêng tư"
+      },
+      "threadCount": "{count} chủ đề",
+      "role": "Vai trò",
+      "roles": {
+        "USER": "Người dùng",
+        "MODERATOR": "Điều hành viên",
+        "ADMIN": "Quản trị viên"
+      }
+    },
+    "settings": {
+      "fillAllPasswordFields": "Vui lòng điền đầy đủ các trường mật khẩu",
+      "passwordChangeFailed": "Đổi mật khẩu thất bại",
+      "loadPreferencesFailed": "Không thể tải tùy chọn",
+      "avatarUploadFailed": "Tải ảnh đại diện lên thất bại",
+      "avatarPreviewAlt": "Xem trước ảnh đại diện"
+    },
+    "stores": {
+      "searchFailed": "Tìm kiếm thất bại",
+      "fetchNotificationsFailed": "Không thể lấy thông báo",
+      "loadDashboardFailed": "Không thể tải bảng điều khiển",
+      "loadUsersFailed": "Không thể tải danh sách người dùng",
+      "loadThreadsFailed": "Không thể tải danh sách chủ đề",
+      "loadCommentsFailed": "Không thể tải danh sách bình luận",
+      "loadLogsFailed": "Không thể tải nhật ký",
+      "loadTopicsFailed": "Không thể tải danh sách chuyên mục",
+      "loadSettingsFailed": "Không thể tải cài đặt",
+      "updateSettingsFailed": "Không thể cập nhật cài đặt"
+    }
+  },
+  "password": {
+    "required": "Vui lòng nhập mật khẩu",
+    "length": "Mật khẩu phải từ {min} đến {max} ký tự"
+  },
+  "validation": {
+    "length": "Phải từ {min} đến {max} ký tự"
+  },
+  "account": {
+    "selfDisabled": "Bạn đã tự vô hiệu hóa tài khoản. Bạn chỉ có thể xem, không thể đăng bài hay thay đổi.",
+    "adminDisabled": "Quản trị viên đã vô hiệu hóa tài khoản của bạn. Bạn chỉ có thể xem, không thể đăng bài hay thay đổi.",
+    "enable": "Bật lại tài khoản",
+    "request": "Xin gỡ hạn chế",
+    "requestSent": "Đã gửi yêu cầu.",
+    "enabledDone": "Đã bật lại tài khoản",
+    "requestDone": "Đã gửi yêu cầu tới quản trị viên",
+    "failed": "Thao tác thất bại",
+    "disableTitle": "Vô hiệu hóa tài khoản",
+    "disableHint": "Khi bị vô hiệu hóa, hồ sơ của bạn bị ẩn và bạn không thể đăng bài, bình luận hay đổi cài đặt. Bạn có thể bật lại bất cứ lúc nào.",
+    "disable": "Vô hiệu hóa tài khoản của tôi",
+    "confirmDisable": "Vô hiệu hóa tài khoản của bạn?",
+    "disabledDone": "Đã vô hiệu hóa tài khoản"
+  },
+  "profile": {
+    "threads": "Bài viết",
+    "comments": "Bình luận",
+    "joined": "Tham gia",
+    "empty": "Chưa có gì",
+    "loadFailed": "Không tải được hồ sơ này",
+    "disabledBanner": "Tài khoản này đã bị vô hiệu hóa.",
+    "deletedBanner": "Tài khoản này không còn tồn tại.",
+    "followers": "Người theo dõi",
+    "following": "Đang theo dõi"
+  },
+  "follow": {
+    "nav": "Theo dõi",
+    "title": "Đang theo dõi",
+    "users": "Người dùng",
+    "follow": "Theo dõi",
+    "following": "Đang theo dõi",
+    "empty": "Bạn chưa theo dõi gì",
+    "failed": "Không cập nhật được theo dõi"
+  },
+  "pin": {
+    "pin": "Ghim",
+    "unpin": "Bỏ ghim",
+    "pinned": "Đã ghim",
+    "unpinned": "Đã bỏ ghim",
+    "confirmReplace": "Ghim bài này? Bài đang được ghim của chủ đề sẽ bị bỏ ghim.",
+    "failed": "Không đổi được trạng thái ghim"
+  }
+}

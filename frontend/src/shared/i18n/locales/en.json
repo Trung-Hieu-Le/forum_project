@@ -1,0 +1,474 @@
+{
+  "common": {
+    "save": "Save",
+    "saving": "Saving...",
+    "cancel": "Cancel",
+    "loading": "Loading...",
+    "settings": "Settings",
+    "language": "Language"
+  },
+  "nav": {
+    "login": "Login",
+    "register": "Register",
+    "logout": "Logout",
+    "home": "Home",
+    "search": "Search",
+    "threads": "Threads",
+    "profile": "Profile",
+    "password": "Password",
+    "preferences": "Preferences"
+  },
+  "auth": {
+    "loginTitle": "Login",
+    "registerTitle": "Register",
+    "username": "Username",
+    "email": "Email",
+    "password": "Password",
+    "confirmPassword": "Confirm Password",
+    "fullname": "Full Name",
+    "phone": "Phone",
+    "forgotPassword": "Forgot Password?",
+    "noAccount": "Don't have an account? Register",
+    "hasAccount": "Already have an account? Login",
+    "loggingIn": "Logging in...",
+    "registering": "Registering...",
+    "currentPassword": "Current Password",
+    "newPassword": "New Password",
+    "changePassword": "Change Password",
+    "changingPassword": "Changing...",
+    "logoutSuccess": "Logged out successfully"
+  },
+  "settings": {
+    "title": "Settings",
+    "profileTitle": "Profile",
+    "passwordTitle": "Change Password",
+    "preferencesTitle": "Preferences",
+    "avatar": "Avatar",
+    "uploadAvatar": "Upload avatar",
+    "uploading": "Uploading...",
+    "avatarHint": "JPEG, PNG or WebP. Max 2 MB.",
+    "languageLabel": "Preferred language",
+    "profileSaved": "Profile updated successfully",
+    "passwordChanged": "Password changed successfully",
+    "preferencesSaved": "Preferences saved successfully",
+    "avatarUploaded": "Avatar uploaded successfully",
+    "languageFailed": "Could not save your language preference"
+  },
+  "admin": {
+    "nav": "Admin",
+    "title": "Admin Panel",
+    "dashboard": "Dashboard",
+    "dashboardTitle": "Overview",
+    "moderation": "Moderation",
+    "moderationTitle": "Moderation Queue",
+    "topics": "Topics",
+    "topicsTitle": "Topic Management",
+    "users": "Users",
+    "usersTitle": "User Management",
+    "stats": {
+      "users": "Total Users",
+      "threads": "Total Threads",
+      "activeThreads": "Active Threads",
+      "comments": "Total Comments",
+      "hiddenComments": "Hidden Comments",
+      "topics": "Total Topics"
+    },
+    "searchUsers": "Search users...",
+    "allRoles": "All roles",
+    "search": "Search",
+    "enabled": "Enabled",
+    "actions": "Actions",
+    "yes": "Yes",
+    "no": "No",
+    "disable": "Disable",
+    "enable": "Enable",
+    "prev": "Previous",
+    "next": "Next",
+    "hiddenThreads": "Threads",
+    "hiddenComments": "Hidden Comments",
+    "logs": "Audit Logs",
+    "allStatuses": "All statuses",
+    "allVisibility": "All visibility",
+    "toggleVisibility": "Toggle visibility",
+    "delete": "Delete",
+    "show": "Show",
+    "create": "Create",
+    "update": "Update",
+    "edit": "Edit",
+    "topicName": "Topic name",
+    "topicDescription": "Description",
+    "topicIcon": "Icon",
+    "confirmRoleChange": "Change this user's role?",
+    "confirmEnable": "Enable this user?",
+    "confirmDisable": "Disable this user?",
+    "confirmDeleteThread": "Delete this thread?",
+    "confirmDeleteComment": "Delete this comment?",
+    "confirmDeleteTopic": "Delete this topic?",
+    "roleUpdated": "Role updated",
+    "statusUpdated": "Status updated",
+    "editUser": "Edit user",
+    "confirmDeleteUser": "Delete this user? The account is anonymised and signed out everywhere; their threads and comments stay. This cannot be undone.",
+    "userUpdated": "User updated",
+    "userDeleted": "User deleted",
+    "emailInvalid": "Email is not valid",
+    "phoneInvalid": "Phone number is not valid",
+    "visibilityUpdated": "Visibility updated",
+    "threadDeleted": "Thread deleted",
+    "commentDeleted": "Comment deleted",
+    "topicCreated": "Topic created",
+    "topicUpdated": "Topic updated",
+    "topicDeleted": "Topic deleted",
+    "actionFailed": "Action failed",
+    "enableRequested": "Appeal pending"
+  },
+  "authPages": {
+    "common": {
+      "backToLogin": "Back to Login",
+      "sending": "Sending...",
+      "resendVerification": "Resend verification email",
+      "enterUsername": "Enter username",
+      "enterPassword": "Enter password",
+      "enterYourEmail": "Enter your email",
+      "usernameRequired": "Username is required",
+      "pleaseEnterUsername": "Please enter your username",
+      "pleaseEnterEmail": "Please enter your email",
+      "pleaseConfirmPassword": "Please confirm your password",
+      "passwordsDoNotMatch": "Passwords do not match",
+      "tooManyRequests": "Too many requests. Please try again later."
+    },
+    "login": {
+      "passwordRequired": "Password is required",
+      "pleaseEnterPassword": "Please enter your password",
+      "success": "Login successful!",
+      "failed": "Login failed",
+      "invalidCredentials": "Invalid username or password",
+      "tooManyAttempts": "Too many login attempts. Please try again later.",
+      "serverError": "Server error. Please try again later.",
+      "googleEmailNotVerified": "An account with this email exists but is not verified. Verify your email or reset your password first.",
+      "googleAccountDeleted": "This account has been deleted and can no longer sign in.",
+      "googleFailed": "Google sign-in failed"
+    },
+    "register": {
+      "enterEmail": "Enter email",
+      "enterFullName": "Enter full name",
+      "enterPhone": "Enter phone number",
+      "confirmPasswordPlaceholder": "Confirm password",
+      "usernameTooShort": "Username must be between {min} and {max} characters",
+      "invalidUsername": "Invalid username",
+      "emailRequired": "Email is required",
+      "invalidEmailFormat": "Invalid email format",
+      "pleaseEnterValidEmail": "Please enter a valid email",
+      "fullNameRequired": "Full name is required",
+      "pleaseEnterFullName": "Please enter your full name",
+      "invalidPhoneFormat": "Invalid phone number format",
+      "pleaseEnterValidPhone": "Please enter a valid phone number",
+      "confirmPasswordRequired": "Confirm password is required",
+      "passwordsMustMatch": "Passwords must match",
+      "success": "Registration successful! Redirecting to login...",
+      "failed": "Registration failed"
+    },
+    "forgot": {
+      "heading": "Forgot Password",
+      "submit": "Send Reset Link",
+      "emailRequired": "Email is required",
+      "invalidEmail": "Please enter a valid email address",
+      "genericSent": "If that email exists, reset instructions were sent.",
+      "tooManyRequests": "Too many reset requests. Please try again later."
+    },
+    "reset": {
+      "heading": "Reset Password",
+      "tokenLabel": "Reset Token",
+      "tokenPlaceholder": "Enter reset token",
+      "newPasswordPlaceholder": "Enter new password",
+      "confirmPlaceholder": "Confirm new password",
+      "resetting": "Resetting...",
+      "submit": "Reset Password",
+      "tokenRequired": "Token is required",
+      "invalidTokenFormat": "Invalid token format",
+      "tokenTooLong": "Token is too long",
+      "pleaseProvideToken": "Please provide a reset token",
+      "success": "Password reset successfully",
+      "failed": "Failed to reset password"
+    },
+    "resend": {
+      "heading": "Resend Verification Email",
+      "submit": "Send verification email",
+      "failed": "Request failed"
+    },
+    "verify": {
+      "heading": "Email Verification",
+      "verifying": "Verifying your email...",
+      "missingToken": "Verification link is missing a token.",
+      "success": "Email verified successfully",
+      "failed": "Verification failed",
+      "goToLogin": "Go to Login"
+    },
+    "callback": {
+      "signingIn": "Signing you in...",
+      "failed": "Sign-in failed."
+    },
+    "google": {
+      "or": "or",
+      "continue": "Continue with Google"
+    },
+    "profile": {
+      "updateFailed": "Profile update failed"
+    }
+  },
+  "commentsUi": {
+    "errors": {
+      "create": "Failed to create comment",
+      "delete": "Failed to delete comment",
+      "fetch": "Failed to fetch comments",
+      "load": "Failed to load comments",
+      "post": "Failed to post comment",
+      "reply": "Failed to reply",
+      "toggleVisibility": "Failed to toggle comment visibility",
+      "update": "Failed to update comment"
+    },
+    "item": {
+      "confirmDelete": "Are you sure you want to delete this comment?",
+      "edited": "(edited)",
+      "hidden": "Hidden",
+      "hide": "Hide",
+      "reply": "Reply",
+      "replyPlaceholder": "Write a reply...",
+      "replying": "Replying...",
+      "updating": "Updating..."
+    },
+    "list": {
+      "addComment": "Add Comment",
+      "empty": "No comments yet. Be the first to comment!",
+      "loading": "Loading comments...",
+      "loadingMore": "Loading more comments...",
+      "noMore": "No more comments",
+      "placeholder": "Share your thoughts...",
+      "postComment": "Post Comment",
+      "posting": "Posting...",
+      "retry": "Retry",
+      "title": "Comments ({count})",
+      "yourComment": "Your Comment *"
+    }
+  },
+  "threadsUi": {
+    "card": {
+      "by": "By:",
+      "comments": "Comments:",
+      "confirmDelete": "Are you sure you want to delete this post?",
+      "created": "Created:",
+      "hidden": "Hidden",
+      "hide": "Hide",
+      "readMore": "Read More",
+      "show": "Show"
+    },
+    "detail": {
+      "author": "Author:",
+      "backToHome": "Back to Home",
+      "created": "Created:",
+      "forbidden": "You do not have permission to view this post.",
+      "hidden": "Hidden",
+      "hidePost": "Hide Post",
+      "loadFailedRetry": "Failed to load post. Please try again.",
+      "loading": "Loading post...",
+      "notFound": "Post not found.",
+      "retry": "Retry",
+      "showPost": "Show Post",
+      "updated": "Updated:"
+    },
+    "editor": {
+      "bold": "Bold",
+      "bulletList": "Bullet list",
+      "bulletListButton": "• List",
+      "heading": "Heading",
+      "italic": "Italic",
+      "link": "Link",
+      "linkButton": "Link",
+      "numberedList": "Numbered list",
+      "numberedListButton": "1. List",
+      "quote": "Quote",
+      "redo": "Redo",
+      "undo": "Undo",
+      "unsafeLink": "Only http:// and https:// links are allowed."
+    },
+    "errors": {
+      "createThread": "Failed to create thread",
+      "deleteThread": "Failed to delete thread",
+      "fetchThreadDetail": "Failed to fetch thread details",
+      "fetchThreads": "Failed to fetch threads",
+      "loadPost": "Failed to load post",
+      "searchThreads": "Failed to search threads",
+      "submitThread": "Failed to submit thread",
+      "toggleVisibility": "Failed to toggle visibility",
+      "updateThread": "Failed to update thread"
+    },
+    "feed": {
+      "clear": "Clear",
+      "createPost": "Create Post",
+      "defaultTitle": "Forum Posts",
+      "empty": "No posts found. Be the first to create one!",
+      "loadingMore": "Loading more...",
+      "loadingPosts": "Loading posts...",
+      "noMore": "No more posts",
+      "searchPlaceholder": "Search posts...",
+      "sortBy": "Sort by:",
+      "sortNewest": "Newest",
+      "sortTitle": "Title (A-Z)",
+      "sortUpdated": "Recently Updated"
+    },
+    "list": {
+      "title": "Forum Threads"
+    },
+    "modal": {
+      "contentLabel": "Content *",
+      "contentPlaceholder": "Write your post content...",
+      "createThread": "Create Thread",
+      "createTitle": "Create New Thread",
+      "creating": "Creating...",
+      "editTitle": "Edit Thread",
+      "private": "Private",
+      "public": "Public",
+      "requiredFields": "Please fill in all required fields",
+      "selectTopic": "Select a topic",
+      "titleLabel": "Title *",
+      "titlePlaceholder": "Thread title",
+      "topicLabel": "Topic *",
+      "updateThread": "Update Thread",
+      "updating": "Updating...",
+      "visibility": "Visibility"
+    }
+  },
+  "miscUi": {
+    "error": {
+      "goHome": "Go to Home",
+      "goThreads": "Go to Threads",
+      "e403": {
+        "title": "Access denied",
+        "message": "You do not have permission to access this page."
+      },
+      "e404": {
+        "title": "Page not found",
+        "message": "The page you are looking for does not exist or has been moved."
+      },
+      "e500": {
+        "title": "Internal server error",
+        "message": "Something went wrong on the server. Please try again later."
+      }
+    },
+    "search": {
+      "title": "Search Results",
+      "placeholder": "Search threads and comments...",
+      "all": "All",
+      "comments": "Comments",
+      "noResults": "No results found for \"{query}\"",
+      "enterQuery": "Enter a search query to begin",
+      "loadMore": "Load More",
+      "failed": "Search failed",
+      "loadMoreFailed": "Failed to load more results"
+    },
+    "notifications": {
+      "title": "Notifications",
+      "markAllRead": "Mark all read",
+      "empty": "No notifications",
+      "loadFailed": "Failed to load notifications",
+      "markAllFailed": "Failed to mark all as read",
+      "updateFailed": "Failed to update notification",
+      "closeType": "Close {type} notification",
+      "types": {
+        "SUCCESS": "success",
+        "ERROR": "error",
+        "WARNING": "warning",
+        "INFO": "info",
+        "UNKNOWN": "unknown"
+      }
+    },
+    "admin": {
+      "lock": "Lock",
+      "status": {
+        "ACTIVE": "Active",
+        "LOCKED": "Locked",
+        "ARCHIVED": "Archived",
+        "DELETED": "Deleted"
+      },
+      "visibility": {
+        "PUBLIC": "Public",
+        "PRIVATE": "Private"
+      },
+      "threadCount": "{count} threads",
+      "role": "Role",
+      "roles": {
+        "USER": "User",
+        "MODERATOR": "Moderator",
+        "ADMIN": "Admin"
+      }
+    },
+    "settings": {
+      "fillAllPasswordFields": "Please fill in all password fields",
+      "passwordChangeFailed": "Password change failed",
+      "loadPreferencesFailed": "Failed to load preferences",
+      "avatarUploadFailed": "Avatar upload failed",
+      "avatarPreviewAlt": "Avatar preview"
+    },
+    "stores": {
+      "searchFailed": "Search failed",
+      "fetchNotificationsFailed": "Failed to fetch notifications",
+      "loadDashboardFailed": "Failed to load dashboard",
+      "loadUsersFailed": "Failed to load users",
+      "loadThreadsFailed": "Failed to load threads",
+      "loadCommentsFailed": "Failed to load comments",
+      "loadLogsFailed": "Failed to load logs",
+      "loadTopicsFailed": "Failed to load topics",
+      "loadSettingsFailed": "Failed to load settings",
+      "updateSettingsFailed": "Failed to update settings"
+    }
+  },
+  "password": {
+    "required": "Password is required",
+    "length": "Password must be between {min} and {max} characters"
+  },
+  "validation": {
+    "length": "Must be between {min} and {max} characters"
+  },
+  "account": {
+    "selfDisabled": "You disabled your account. You can read, but not post or change anything.",
+    "adminDisabled": "An administrator disabled your account. You can read, but not post or change anything.",
+    "enable": "Enable my account",
+    "request": "Ask to lift the restriction",
+    "requestSent": "Request sent.",
+    "enabledDone": "Your account is enabled again",
+    "requestDone": "Request sent to the administrator",
+    "failed": "The action failed",
+    "disableTitle": "Disable my account",
+    "disableHint": "While disabled your profile is hidden and you cannot post, comment or change settings. You can enable it again at any time.",
+    "disable": "Disable my account",
+    "confirmDisable": "Disable your account?",
+    "disabledDone": "Your account is disabled"
+  },
+  "profile": {
+    "threads": "Threads",
+    "comments": "Comments",
+    "joined": "Joined",
+    "empty": "Nothing here yet",
+    "loadFailed": "Could not load this profile",
+    "disabledBanner": "This account is disabled.",
+    "deletedBanner": "This account no longer exists.",
+    "followers": "Followers",
+    "following": "Following"
+  },
+  "follow": {
+    "nav": "Following",
+    "title": "Following",
+    "users": "Users",
+    "follow": "Follow",
+    "following": "Following",
+    "empty": "You are not following anything yet",
+    "failed": "Could not update follow"
+  },
+  "pin": {
+    "pin": "Pin",
+    "unpin": "Unpin",
+    "pinned": "Pinned",
+    "unpinned": "Unpinned",
+    "confirmReplace": "Pin this thread? It replaces the topic's current pinned thread.",
+    "failed": "Could not change the pin"
+  }
+}
