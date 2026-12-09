@@ -1,30 +1,37 @@
 # Roadmap — Forum Project
 
-Theo [`forum_website_plan.md`](../../learn/personal/forum_website_plan.md), rút gọn cho stack hiện tại (MySQL + JWT, chưa Kafka/Redis/ES).
+Kế hoạch chi tiết: [plans/refactor-plan-2026.md](./plans/refactor-plan-2026.md).
 
-| Phase | Scope | Status |
-|-------|--------|--------|
-| 1 | Project setup, Docker, JWT, Vue scaffold | Done |
-| 2 | Auth & user (login/register/password) | Done |
-| 3 | Thread & Comment CRUD, visibility, pagination | **In progress** (self-test) |
-| 4 | Inbox notifications + WebSocket STOMP | **In progress** |
-| 5 | Search (Elasticsearch) | Pending |
-| 6 | Settings & i18n (profile, language prefs) | Pending |
-| 7 | Admin dashboard (users, moderation, stats) | Pending |
-| 8 | Tests & optimization | Pending |
-| 9 | Docs & deployment | Pending |
+## Tính năng gốc (Phase 1–9): hoàn thành
 
-## Phase 3
+| Phase | Phạm vi | Trạng thái |
+|-------|---------|-----------|
+| 1 | Setup, Docker, JWT, Vue scaffold | Done |
+| 2 | Auth & user (login/register/password, email verification, Google sign-in) | Done |
+| 3 | Thread & Comment, visibility, phân trang | Done |
+| 4 | Inbox notification + WebSocket STOMP (qua Kafka) | Done |
+| 5 | Search (Elasticsearch) + Kafka + Redis cache | Done |
+| 6 | Settings & i18n | Done |
+| 7 | Admin dashboard (users, moderation, stats) | Done |
+| 8 | Tests & tối ưu | Done (qua refactor P2–P6) |
+| 9 | Docs & deployment | Done |
 
-Code đã có (Topic/Thread/Comment API + Home feed). Chốt Done khi tick xong [testcases/phase-3-thread-comment.md](./testcases/phase-3-thread-comment.md).
+Self-test: [testcases/](./testcases/). API: [api/](./api/README.md). Thiết kế: [design/](./design/README.md).
 
-## Phase 4
+## Refactor 2026 (P0–P8): hoàn thành
 
-In-process notify (không Kafka) + persist `inbox_notifications` + STOMP `/user/queue/notifications`.  
-Verify: [testcases/phase-4-notifications.md](./testcases/phase-4-notifications.md). API: [api/notifications.md](./api/notifications.md).
+| Giai đoạn | Nội dung |
+|-----------|----------|
+| P0 Baseline | Chốt trạng thái hiện tại, thêm `.editorconfig`, `.nvmrc`, dọn `.dockerignore` |
+| P1 Hotfix bảo mật | Bỏ seed mật khẩu mặc định, siết JWT secret, rate limit sau nginx, lock thread, xoá topic, cổng dịch vụ |
+| P2 Nâng nền tảng | Java 25, Spring Boot 4.1, springdoc 3, chỉ Jackson 3, Flyway + `ddl-auto=validate`, `@ConfigurationProperties` |
+| P3 Auth | Access token trong bộ nhớ + refresh cookie HttpOnly (rotation/reuse detection), Argon2id (nâng cấp từ bcrypt), test luồng auth |
+| P4 Cấu trúc backend | Package-by-feature, record DTO, problem+json, outbox + retry, reindex theo yêu cầu, auth cho WebSocket |
+| P5 Tooling frontend | Vite, Pinia 3, ESLint flat + Prettier, Vitest, alias `@` |
+| P6 Cấu trúc frontend | Layout là parent route, feature folders, `<script setup>`, đồng bộ TipTap/sanitizer, i18n đầy đủ, bỏ SockJS |
+| P7 Docker/k8s | Compose dev/prod, healthcheck, quy trình build/test chỉ bằng Docker, k8s sample |
+| P8 Documentations | Đồng bộ docs với code, gộp `frameworks/` vào `skills/`, xoá file lỗi thời |
 
-## Deferred (sau Phase 4)
+## Google login
 
-- Kafka events
-- Elasticsearch search
-- Redis cache
+Authorization Code + PKCE: trình duyệt đi tới `/oauth2/authorization/google`, backend xử lý callback và đặt refresh cookie; không còn Google Identity Services / `POST /api/auth/google`. Xem [architecture.md](./architecture.md) và [deployment.md](./deployment.md).

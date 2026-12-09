@@ -1,0 +1,19 @@
+spring:
+  kafka:
+    listener:
+      auto-startup: false
+  elasticsearch:
+    uris: http://localhost:1
+jwt:
+  secret: integration-test-secret-key-with-enough-entropy-0123456789abcdef
+management:
+  health:
+    elasticsearch:
+      enabled: false
+    mail:
+      enabled: false
+app:
+  auth:
+    require-email-verification: false
+  outbox:
+    enabled: false

@@ -1,6 +1,6 @@
 # Phase 4 — Inbox notifications + WebSocket
 
-**Status:** In progress  
+**Status:** In progress (implementation done; pending self-test)  
 **App:** http://localhost:8888
 
 Dùng 2 browser / 2 account: `admin` và `user`.
@@ -23,6 +23,9 @@ Dùng 2 browser / 2 account: `admin` và `user`.
 - [ ] User C reply comment của B → B nhận `{username} replied to your comment`
 - [ ] Comment trên thread của chính mình → **không** tự nhận notify
 - [ ] Mark all read → unread = 0
+- [ ] Follow thread → có comment mới → nhận `FOLLOWED_THREAD_COMMENT` (nếu đã nhận vì là chủ thread / reply thì chỉ 1 thông báo)
+- [ ] Follow user → user đó đăng thread public → nhận `FOLLOWED_USER_POST`; thread private → không nhận (trừ staff)
+- [ ] Follower bị disable/xóa không nhận thông báo
 
 ---
 

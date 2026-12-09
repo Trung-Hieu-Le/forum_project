@@ -1,173 +1,129 @@
-# Forum Project — Auth MVP
+# Forum Project
 
-Forum website với Spring Boot 3 (Java 21) + Vue 3, focus vào auth flow.
+Full-featured forum with Spring Boot 4 (Java 25) + Vue 3: auth, threads/comments, notifications, search, settings/i18n, admin dashboard.
 
 ## Tech Stack
 
 **Backend:**
-- Spring Boot 3.x (Java 21)
-- Spring Security + JWT (jjwt 0.12.x, Bearer token)
-- MySQL 8
-- Maven
+- Spring Boot 4.1 (Java 25)
+- Spring Security + JWT (jjwt 0.13), Google Identity Services sign-in (optional)
+- MySQL 8, Redis (cache), Elasticsearch, Kafka, Spring Mail (optional SMTP)
+- WebSocket STOMP, springdoc OpenAPI
 
 **Frontend:**
-- Vue 3
-- Vite
-- Pinia (state management)
-- Vue Router
-- Axios
+- Vue 3, Vite, Pinia, Vue Router
+- vue-i18n (en/vi/ja), TipTap editor, STOMP/SockJS
 
 **Infra:**
-- Docker (MySQL + optional full stack: backend + frontend + nginx)
+- Docker Compose (7 services: MySQL, ES, Kafka, Redis, backend, frontend, nginx)
+- K8s sample manifests in `docker/k8s/`
 
 ---
 
 ## Quick Start
 
-Full stack Docker (build tất cả cùng lúc):
-
 ```bash
 cd docker
-cp .env.example .env
+cp .env.example .env          # then fill JWT_SECRET and REDIS_PASSWORD (openssl rand -base64 48)
 docker compose up -d --build
 ```
 
-Truy cập: **http://localhost:8888** (nginx proxy frontend + API)
+Access: **http://localhost:8888**
 
-**Seed users:**
-- Admin: `admin` / `admin123` (role: ADMIN)
-- User: `user` / `user123` (role: USER)
+`docker/.env` is the single config file (also loaded into the backend container). Optional: `SPRING_MAIL_*` (real reset/verification email), `GOOGLE_CLIENT_ID` (Google sign-in), `APP_REQUIRE_EMAIL_VERIFICATION=false` (skip email verification in dev) — see [docker/CONFIG.md](docker/CONFIG.md).
+
+**Admin account:** the docker profile has no default credentials. Set `APP_SEED_ADMIN_PASSWORD` (min 12 chars) in `docker/.env` to create `admin` on first start. The demo accounts `admin`/`moderator`/`user` exist only in the `dev`/`local` profiles.
 
 **Documentation:**
-- **[docker/CONFIG.md](docker/CONFIG.md)** — Change port, password, secrets (edit `.env` only)
-- **[docker/README.md](docker/README.md)** — Docker commands, logs, debugging
-- **[documentations/](documentations/)** — Architecture, API, code review guidelines
+- **[documentations/](documentations/)** — Architecture, API, user guide, deployment
+- **[docker/README.md](docker/README.md)** — Docker commands
+- **[docker/CONFIG.md](docker/CONFIG.md)** — Environment variables
+- **Swagger UI:** `http://localhost:8080/swagger-ui` when running the backend natively (nginx on 8888 only proxies `/api`, `/ws`, `/uploads`, `/actuator`; the Docker backend port is not published)
 
 ---
 
-## Features (MVP)
+## Features
 
-### Auth
-- ✅ Register (username, email, password)
-- ✅ Login (trả JWT Bearer token)
-- ✅ Logout (client xóa token)
-- ✅ Forgot Password (tạo reset token)
-- ✅ Reset Password
-- ✅ Change Password (authenticated)
+### Core
+- Auth: register with email verification, login, Google sign-in (optional), password reset, JWT refresh
+- Threads & comments: CRUD, visibility, nested replies, topics
+- Notifications: inbox + WebSocket realtime (Kafka)
+- Search: Elasticsearch full-text (`/search`)
+- Settings: profile, avatar upload, language preferences (i18n)
+- Admin: dashboard, moderation, topics, user management (roles)
 
-### Protected Pages
-- ✅ Home (`/home`) — requires authentication
-- ✅ Admin (`/admin`) — requires ROLE_ADMIN
+### Roles
+- **USER** — create content, manage own threads/comments
+- **MODERATOR** — moderation queue, topic management
+- **ADMIN** — full admin including user management
 
 ---
 
-## API Endpoints
+## API Overview
 
-Base URL: `http://localhost:8080/api`
+Base URL: `http://localhost:8888/api` via nginx (`http://localhost:8080/api` when the backend runs natively)
 
-### Public
-- `POST /auth/login` - Login
-- `POST /auth/register` - Register
-- `POST /auth/forgot-password` - Forgot password
-- `POST /auth/reset-password` - Reset password
+| Area | Endpoints |
+|------|-----------|
+| Auth | `/auth/login`, `/auth/register`, `/auth/verify-email`, `/auth/resend-verification`, `/auth/google`, `/auth/config`, `/auth/me`, … |
+| Threads | `/threads`, `/threads/{id}`, `/threads/search` |
+| Comments | `/threads/{id}/comments`, `/comments/{id}` |
+| Topics | `/topics`, `/topics/{id}/threads` |
+| Search | `/search` (Elasticsearch) |
+| Notifications | `/notifications`, `/notifications/unread-count`, WebSocket `/ws` |
+| Settings | `/settings`, `/files/avatar` |
+| Admin | `/admin/**` |
 
-### Authenticated
-- `GET /auth/me` - Get current user
-- `POST /auth/change-password` - Change password
-- `GET /home` - Home data
-
-### Admin Only
-- `GET /admin/dashboard` - Admin dashboard
+Full reference: [documentations/api/](documentations/api/) and Swagger UI.
 
 ---
 
 ## Project Structure
 
 ```
-forum_project/
-├── backend/                    # Spring Boot
-│   ├── src/main/java/com/forum/
-│   │   ├── config/            # Security, Locale, DataInit
-│   │   ├── controller/        # Auth, Home, Admin
-│   │   ├── dto/               # Request/Response
-│   │   ├── entity/            # JPA entities
-│   │   ├── enums/             # UserRole, ToastType
-│   │   ├── exception/         # Custom exceptions + GlobalHandler
-│   │   ├── repository/        # JPA repositories
-│   │   ├── security/          # JWT, filters, UserDetails
-│   │   ├── service/           # Business logic
-│   │   └── util/              # MessageUtil
-│   └── src/main/resources/
-│       ├── application.properties
-│       ├── application-dev.yml
-│       └── i18n/              # messages (en, vi, ja)
-├── frontend/                   # Vue 3
-│   ├── src/
-│   │   ├── router/            # Vue Router + guards
-│   │   ├── stores/            # Pinia (auth store)
-│   │   ├── services/          # Axios + authService
-│   │   └── views/             # Login, Register, Home, Admin
-│   └── vite.config.js
-├── docker/                     # Docker
-│   ├── docker-compose.yml           # Full stack (mysql + backend + frontend + nginx)
-│   ├── backend/Dockerfile
-│   ├── frontend/Dockerfile
-│   └── nginx/
-└── README.md                   # This file
+forum_project-0/
+├── backend/                 # Spring Boot API
+├── frontend/                # Vue 3 SPA
+├── docker/                  # Docker Compose + K8s samples
+├── documentations/          # Docs, learning tracks, testcases
+└── logs/                    # Persistent logs (Docker)
 ```
 
 ---
 
-## Development Workflow
+## Development
 
-1. **Full stack**: `docker compose up -d --build` trong `docker/`
-2. **Dev native**: MySQL Docker + `mvn spring-boot:run` + `npm run dev`
+**Full stack Docker:** `docker compose up -d --build` in `docker/` (details, tests and live rebuild: [docker/README.md](docker/README.md))
+
+**Native dev:** MySQL/ES/Kafka/Redis running locally + `./mvnw spring-boot:run -Dspring-boot.run.profiles=dev` (profile `dev` in `application.yml`) + `npm run dev` (Vite on 5173 proxies `/api`, `/ws` to `localhost:8080`)
 
 ---
 
 ## Testing
 
-### Backend
 ```bash
-cd backend
-./mvnw test
+cd backend && ./mvnw test
 ```
 
-### Frontend
-Chạy manual:
-1. Register user mới
-2. Login → nhận token
-3. Truy cập `/home` (protected)
-4. Login admin → truy cập `/admin`
+Manual testcases: [documentations/testcases/](documentations/testcases/)
 
 ---
 
-## Troubleshooting
+## Deployment
 
-### Backend không connect MySQL
-- Check Docker: `docker ps` → mysql phải healthy
-- Check credentials trong `application.properties`
-- Test: `mysql -h 127.0.0.1 -u forum_user -pforum_pass forum_db`
-
-### Frontend lỗi CORS
-- Backend có `CorsConfigurationSource` cho `localhost:5173`
-- Check SecurityConfig
-
-### 401 Unauthorized
-- Token hết hạn (24h mặc định)
-- Logout + login lại
+Production guide: [documentations/deployment.md](documentations/deployment.md)
 
 ---
 
 ## Roadmap
 
-Xem **[documentations/roadmap.md](documentations/roadmap.md)**.
+| Phase | Status |
+|-------|--------|
+| 1–7 Features | Done |
+| 8 Tests & optimization | Pending |
+| 9 Docs & deployment | Done |
 
-- Phase 3 Thread/Comment: **in progress** (self-test [documentations/testcases/phase-3-thread-comment.md](documentations/testcases/phase-3-thread-comment.md))
-- Phase 4 Notifications + WebSocket: **in progress**
-- [ ] Kafka events
-- [ ] Elasticsearch search
-- [ ] Redis cache
+Details: [documentations/roadmap.md](documentations/roadmap.md)
 
 ---
 

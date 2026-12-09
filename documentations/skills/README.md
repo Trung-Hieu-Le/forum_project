@@ -9,14 +9,14 @@ Automated tools for development workflow in forum_project.
 **File:** [review-code.md](./review-code.md)
 
 Automated code review tool that analyzes code according to:
-- Spring Boot standards (frameworks/spring-boot.md)
-- Vue.js standards (frameworks/vuejs.md)
+- Spring Boot standards ([checklist-spring-boot.md](./checklist-spring-boot.md))
+- Vue.js standards ([checklist-vue.md](./checklist-vue.md))
 
 ### Quick Start
 
 ```bash
 # Review a file
-/review-code backend/src/main/java/com/forum/controller/AuthController.java
+/review-code backend/src/main/java/com/forum/auth/AuthController.java
 
 # Review pending changes (PR/commit)
 /review-code --diff
@@ -28,9 +28,9 @@ Automated code review tool that analyzes code according to:
 ### Output
 
 Returns severity score and checklist:
-- **Critical** ❌ — Blocks merge (auth bypass, data loss, XSS)
-- **Major** ⚠️ — Recommend fix (logic bug, N+1 query)
-- **Minor** ℹ️ — Code quality (naming, style)
+- **Critical** — Blocks merge (auth bypass, data loss, XSS)
+- **Major** — Recommend fix (logic bug, N+1 query)
+- **Minor** — Code quality (naming, style)
 
 Overall score: 0-10 (merge allowed if >= 7.0 and no Critical)
 
@@ -52,4 +52,4 @@ When adding development tools:
 
 ---
 
-**Last Updated:** 2026-06-19
+**Last Updated:** 2026-12-09

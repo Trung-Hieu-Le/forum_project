@@ -1,14 +1,29 @@
+# Build context is the repo root (see docker/*/Dockerfile): keep it small and free of secrets.
+**/.git
 **/node_modules
 **/dist
 **/target
-**/.git
+**/coverage
+**/.vite
 **/logs
 **/*.log
+
+# Secrets / local config
 **/.env
 **/.env.*
 !**/.env.example
-**/coverage
-**/.vite
+.mcp.json
+
+# IDE and agent tooling
 **/.idea
 **/.vscode
-**/HELP.md
+.agents
+.claude
+.codex
+.cursor
+.opencode
+.vibe
+
+# Not needed to build images
+documentations
+**/*.md

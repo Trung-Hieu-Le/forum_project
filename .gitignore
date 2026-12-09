@@ -32,3 +32,30 @@ logs/
 
 # Docker
 docker/.env
+
+# MCP config (contains personal tokens)
+.cursor/mcp.json
+
+# MCP config (contains personal tokens)
+.mcp.json
+
+# Playwright
+frontend/test-results/
+frontend/playwright-report/
+
+# DevKit / AI tooling (local, not part of the product)
+.agents/
+.claude/
+.codex/
+.cursor/
+.editorconfig
+.npmrc
+.nvmrc
+.opencode/
+.vibe/
+AGENTS.md
+devkit.config.json
+task-queue.example.json
+task-queue.json
+task-source-map.example.json
+task-source-map.json

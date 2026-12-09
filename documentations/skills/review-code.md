@@ -1,6 +1,6 @@
 # Skill: review-code
 
-Auto-review code theo Spring Boot + Vue.js guidelines.
+Auto-review code theo checklist Spring Boot + Vue.js (cùng thư mục `skills/`).
 
 ---
 
@@ -8,8 +8,8 @@ Auto-review code theo Spring Boot + Vue.js guidelines.
 
 Skill `review-code` tự động review code dựa trên 2 guideline chính:
 
-- **[frameworks/spring-boot.md](../frameworks/spring-boot.md)** — Backend (Java/Spring Boot)
-- **[frameworks/vuejs.md](../frameworks/vuejs.md)** — Frontend (Vue 3)
+- **[checklist-spring-boot.md](./checklist-spring-boot.md)** — Backend (Java 25 / Spring Boot 4.1)
+- **[checklist-vue.md](./checklist-vue.md)** — Frontend (Vue 3 + Pinia)
 
 ---
 
@@ -19,13 +19,13 @@ Skill `review-code` tự động review code dựa trên 2 guideline chính:
 
 ```bash
 # Backend file
-/review-code backend/src/main/java/com/forum/controller/AuthController.java
+/review-code backend/src/main/java/com/forum/auth/AuthController.java
 
 # Frontend file
-/review-code frontend/src/views/auth/Login.vue
+/review-code frontend/src/features/auth/pages/LoginPage.vue
 
 # Multiple files
-/review-code backend/src/main/java/com/forum/service/UserService.java frontend/src/stores/auth.js
+/review-code backend/src/main/java/com/forum/user/UserService.java frontend/src/features/auth/store.js
 ```
 
 ### Review git diff (PR/commit)
@@ -59,7 +59,7 @@ Skill trả output theo định dạng sau:
 
 ### Finding #1
 - **Severity:** CRITICAL | MAJOR | MINOR
-- **Layer:** Controller/Service/Repository/View/Store/Service
+- **Layer:** Controller/Service/Repository/Page/Store/Api
 - **Issue:** <mô tả vấn đề>
 - **Impact:** <tác động>
 - **Fix:** <cách sửa>
@@ -116,13 +116,13 @@ Skill trả output theo định dạng sau:
 
 - [ ] **Security**
   - [ ] Auth/Authorization endpoints
-  - [ ] JWT validation
+  - [ ] JWT/refresh cookie, OriginGuard
   - [ ] CORS config
   - [ ] SQL injection prevention
 
 - [ ] **Data Integrity**
   - [ ] @Transactional trên write operations
-  - [ ] Exception handling
+  - [ ] DomainException + problem+json (GlobalExceptionHandler)
   - [ ] Validation (Bean Validation)
 
 - [ ] **Performance**
@@ -140,12 +140,12 @@ Skill trả output theo định dạng sau:
 
 - [ ] **Security**
   - [ ] No v-html with user input
-  - [ ] Token refresh logic
+  - [ ] Access token chỉ trong bộ nhớ, refresh qua refreshCoordinator
   - [ ] Route guards
 
 - [ ] **State Management**
   - [ ] Pinia store proper usage
-  - [ ] localStorage sync
+  - [ ] Reset store khi logout
   - [ ] No direct mutation
 
 - [ ] **Performance**
@@ -156,7 +156,7 @@ Skill trả output theo định dạng sau:
 - [ ] **Code Quality**
   - [ ] No console.log debug
   - [ ] Proper error handling
-  - [ ] API service abstraction
+  - [ ] Gọi API qua features/<x>/api.js
   - [ ] Naming conventions
 
 ---

@@ -1,0 +1,102 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: forum-backend
+  namespace: forum
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: forum-backend
+  template:
+    metadata:
+      labels:
+        app: forum-backend
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        fsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: backend
+          image: your-registry/forum-backend:1.0.0   # pin a version or digest, never :latest
+          ports:
+            - containerPort: 8080
+          # All operator-set values (MYSQL_*, JWT_SECRET, REDIS_PASSWORD, APP_FRONTEND_URL,
+          # CORS_ALLOWED_ORIGINS, GOOGLE_*, ...) come from docker/.env:
+          #   kubectl -n forum create secret generic forum-env --from-env-file=docker/.env
+          envFrom:
+            - secretRef:
+                name: forum-env
+          # Only in-cluster service addresses live here (they are topology, not configuration).
+          env:
+            - name: MYSQL_HOST
+              value: forum-mysql
+            - name: SPRING_DATA_REDIS_HOST
+              value: forum-redis
+            - name: SPRING_ELASTICSEARCH_URIS
+              value: http://forum-elasticsearch:9200
+            - name: SPRING_KAFKA_BOOTSTRAP_SERVERS
+              value: forum-kafka:9092
+            - name: APP_AUTH_REFRESH_COOKIE_SECURE
+              value: "true"
+          volumeMounts:
+            - name: uploads
+              mountPath: /app/uploads
+            - name: logs
+              mountPath: /app/logs
+            - name: tmp
+              mountPath: /tmp
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+          resources:
+            requests: {cpu: 250m, memory: 512Mi}
+            limits: {memory: 1Gi}
+          # startupProbe gives a slow start (Flyway, ES) room without loosening the liveness probe.
+          startupProbe:
+            httpGet: {path: /actuator/health/liveness, port: 8080}
+            periodSeconds: 5
+            failureThreshold: 36
+          livenessProbe:
+            httpGet: {path: /actuator/health/liveness, port: 8080}
+            periodSeconds: 30
+          readinessProbe:
+            httpGet: {path: /actuator/health/readiness, port: 8080}
+            periodSeconds: 10
+      volumes:
+        - name: logs
+          emptyDir: {}
+        - name: tmp
+          emptyDir: {}
+        - name: uploads
+          persistentVolumeClaim:
+            claimName: forum-uploads
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: forum-uploads
+  namespace: forum
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 5Gi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: forum-backend
+  namespace: forum
+spec:
+  selector:
+    app: forum-backend
+  ports:
+    - port: 8080
+      targetPort: 8080

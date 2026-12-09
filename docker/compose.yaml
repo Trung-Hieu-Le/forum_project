@@ -1,0 +1,205 @@
+# Full stack: MySQL, Elasticsearch, Kafka, Redis, backend, frontend, nginx.
+# Usage (from docker/):
+#   cp .env.example .env            # the ONLY place to edit; fill JWT_SECRET and REDIS_PASSWORD
+#   docker compose up -d --build    # app stack
+#   docker compose --profile test run --rm backend-test    # backend tests
+#   docker compose --profile test run --rm frontend-test   # lint + unit tests + build
+#   docker compose -f compose.yaml -f compose.dev.yaml watch   # live rebuild while editing
+
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: forum-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?set it in docker/.env}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:?set it in docker/.env}
+      MYSQL_USER: ${MYSQL_USER:?set it in docker/.env}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?set it in docker/.env}
+    ports:
+      - "127.0.0.1:${MYSQL_PORT_HOST:?set it in docker/.env}:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${MYSQL_ROOT_PASSWORD:?set it in docker/.env}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    networks:
+      - forum-network
+
+  elasticsearch:
+    image: elasticsearch:9.4.2
+    container_name: forum-elasticsearch
+    restart: unless-stopped
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false
+      - "ES_JAVA_OPTS=-Xms512m -Xmx512m"
+    ports:
+      - "127.0.0.1:${ELASTICSEARCH_PORT_HOST:?set it in docker/.env}:9200"
+    volumes:
+      - es_data:/usr/share/elasticsearch/data
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:9200/_cluster/health || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 60s
+    networks:
+      - forum-network
+
+  kafka:
+    image: apache/kafka:4.1.0
+    container_name: forum-kafka
+    restart: unless-stopped
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://0.0.0.0:9092,CONTROLLER://0.0.0.0:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_NUM_PARTITIONS: 3
+    volumes:
+      - kafka_data:/var/lib/kafka/data
+    healthcheck:
+      # apache/kafka image: scripts live under /opt/kafka/bin (not on PATH)
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:9092 || exit 1"]
+      interval: 15s
+      timeout: 10s
+      retries: 10
+      start_period: 60s
+    networks:
+      - forum-network
+
+  redis:
+    image: redis:7-alpine
+    container_name: forum-redis
+    restart: unless-stopped
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?set it in docker/.env}
+    command: ["sh", "-c", "exec redis-server --appendonly yes --requirepass \"$$REDIS_PASSWORD\""]
+    ports:
+      - "127.0.0.1:${REDIS_PORT_HOST:?set it in docker/.env}:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "REDISCLI_AUTH=\"$$REDIS_PASSWORD\" redis-cli ping | grep -q PONG"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+      start_period: 30s
+    networks:
+      - forum-network
+
+  backend:
+    build:
+      context: ..
+      dockerfile: docker/backend/Dockerfile
+    container_name: forum-backend
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+      elasticsearch:
+        condition: service_healthy
+      kafka:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    # Every uncommented line of .env reaches Spring through env_file (relaxed binding), so the
+    # values are NOT repeated here. Only what compose must decide itself is set below:
+    # the MySQL hostname and the public origins derived from NGINX_HTTP_PORT.
+    # Unset/commented vars stay absent so Spring defaults apply (an empty SPRING_MAIL_HOST would
+    # wrongly enable the mail notifiers). Elasticsearch/Kafka/Redis hosts come from profile "docker".
+    env_file:
+      - path: .env
+        required: true
+    environment:
+      MYSQL_HOST: mysql
+      APP_FRONTEND_URL: ${APP_FRONTEND_URL:-http://localhost:${NGINX_HTTP_PORT}}
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:${NGINX_HTTP_PORT},http://127.0.0.1:${NGINX_HTTP_PORT}}
+    volumes:
+      - backend_logs:/app/logs
+      - uploads_data:/app/uploads
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8080/actuator/health || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 90s
+    networks:
+      - forum-network
+
+  frontend:
+    build:
+      context: ..
+      dockerfile: docker/frontend/Dockerfile
+    container_name: forum-frontend
+    restart: unless-stopped
+    networks:
+      - forum-network
+
+  nginx:
+    build:
+      context: ./nginx
+      dockerfile: Dockerfile
+    container_name: forum-nginx
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+      frontend:
+        condition: service_started
+    ports:
+      - "${NGINX_HTTP_PORT:?set it in docker/.env}:8080"
+    networks:
+      - forum-network
+
+  # ------------------------------------------------------------------ test profile
+  # Not started by `up`. Testcontainers needs the Docker socket and a reachable host address.
+  backend-test:
+    profiles: [test]
+    image: maven:3-eclipse-temurin-25
+    working_dir: /src/backend
+    volumes:
+      - ../backend:/src/backend
+      - maven_cache:/root/.m2
+      - /var/run/docker.sock:/var/run/docker.sock
+    environment:
+      TESTCONTAINERS_HOST_OVERRIDE: host.docker.internal
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    command: ["mvn", "-B", "verify"]
+
+  frontend-test:
+    profiles: [test]
+    image: node:24-alpine
+    working_dir: /src/frontend
+    volumes:
+      - ../frontend:/src/frontend
+    command: ["sh", "-c", "npm ci && npm run lint && npm test && npm run build"]
+
+volumes:
+  maven_cache:
+  mysql_data:
+  es_data:
+  kafka_data:
+  redis_data:
+  uploads_data:
+  backend_logs:
+
+networks:
+  forum-network:
+    name: forum-network
+    driver: bridge
